@@ -8,35 +8,47 @@ CODES=[t[0] for t in TYPES]
 urls=[]
 
 CSS="""
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1c1c28;background:#fffaf3;line-height:1.6}
-a{color:#5b5bd6;text-decoration:none}a:hover{text-decoration:underline}
-header{position:sticky;top:0;background:rgba(255,250,243,.95);backdrop-filter:blur(8px);border-bottom:1px solid #f0e2cc;z-index:10}
-.nav{max-width:1080px;margin:auto;display:flex;gap:18px;align-items:center;padding:12px 16px;flex-wrap:wrap}
-.logo{font-weight:800;font-size:20px;color:#1c1c28}.logo span{color:#e08a2e}
-.nav a{color:#333;font-weight:600;font-size:15px}
-main{max-width:1080px;margin:auto;padding:24px 16px 64px}
-.hero{text-align:center;padding:36px 12px 8px}
-.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.15;margin:0 0 12px}
-.hero p{font-size:18px;color:#555;max-width:720px;margin:auto}
-.btn{display:inline-block;background:linear-gradient(135deg,#5b5bd6,#e08a2e);color:#fff!important;padding:14px 28px;border-radius:999px;font-weight:700;font-size:17px;border:0;cursor:pointer}
-.btn2{display:inline-block;background:#fff;border:2px solid #5b5bd6;color:#5b5bd6!important;padding:12px 24px;border-radius:999px;font-weight:700;cursor:pointer}
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400;1,6..72,600&display=swap");
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;color:#101a30;background:#f7f5ef;line-height:1.65}
+a{color:#3d5a00;text-decoration:none}a:hover{text-decoration:underline}
+header{background:#060e20}
+.nav{max-width:1080px;margin:auto;display:flex;gap:22px;align-items:center;padding:16px;flex-wrap:wrap}
+.logo{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:24px;color:#fff}.logo span{color:#cafd00}
+.nav a{color:#c9d2e8;font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.nav a:hover{color:#cafd00;text-decoration:none}
+main{max-width:1080px;margin:auto;padding:32px 16px 72px}
+.hero{text-align:center;padding:40px 12px 16px}
+.hero h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,56px);line-height:1.12;margin:0 0 14px;color:#0a1428}
+.hero p{font-size:18px;color:#46506a;max-width:720px;margin:auto}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:860px;margin:32px auto 8px;text-align:left}
+.duo .card{padding:28px}
+.duo h2{font-family:Newsreader,Georgia,serif;font-size:28px;margin:6px 0 8px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#5c7a00}
+.btn{display:inline-block;background:#0a1428;color:#fff!important;padding:13px 26px;border-radius:8px;font-weight:700;font-size:16px;border:1px solid #0a1428;cursor:pointer}
+.btn:hover{background:#16264a;text-decoration:none}
+.btn-city{display:inline-block;background:#cafd00;color:#1c2a00!important;padding:13px 26px;border-radius:8px;font-weight:800;font-size:16px;border:1px solid #a8d400;cursor:pointer}
+.btn-city:hover{background:#b8e600;text-decoration:none}
+.btn2{display:inline-block;background:transparent;border:1px solid #0a1428;color:#0a1428!important;padding:12px 24px;border-radius:8px;font-weight:700;cursor:pointer}
+.btn2:hover{background:#ece8db;text-decoration:none}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:24px 0}
-.card{background:#fff;border:1px solid #f0e2cc;border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(0,0,0,.04)}
-.card h3{margin:4px 0}.badge{display:inline-block;padding:2px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:700}
-h1{font-size:clamp(28px,4vw,42px);line-height:1.2}h2{margin-top:36px}
-table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
-th,td{border:1px solid #eee0c8;padding:8px;text-align:center}
+.card{background:#fffdf8;border:1px solid #e0dac9;border-radius:8px;padding:20px}
+.card h3{margin:6px 0;font-family:Newsreader,Georgia,serif;font-size:21px}
+.badge{display:inline-block;padding:2px 10px;border:1px solid;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:transparent}
+h1{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:clamp(30px,4vw,44px);line-height:1.18;color:#0a1428}
+h2{font-family:Newsreader,Georgia,serif;font-weight:600;font-size:28px;margin-top:40px;color:#0a1428}
+table{border-collapse:collapse;width:100%;background:#fffdf8;font-size:14px}
+th,td{border:1px solid #e0dac9;padding:8px;text-align:center}
 td a{font-weight:700}
 .chartwrap{overflow-x:auto}
-select,input{padding:12px;border-radius:10px;border:1px solid #ccc;font-size:16px}
-footer{border-top:1px solid #f0e2cc;padding:28px 16px;text-align:center;color:#777;font-size:14px}
-footer a{margin:0 8px}
-.score{font-size:64px;font-weight:800;line-height:1}
-.bar{height:12px;background:#eee;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b5bd6,#e08a2e)}
+select,input{padding:12px;border-radius:8px;border:1px solid #c9c2ab;background:#fffdf8;font-size:16px;font-family:inherit}
+footer{background:#060e20;color:#a3aac4;padding:36px 16px;text-align:center;font-size:14px}
+footer a{margin:0 8px;color:#c9d2e8}
+.score{font-family:Newsreader,Georgia,serif;font-size:64px;font-weight:600;line-height:1}
+.bar{height:10px;background:#e7e2d2;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:#5c7a00}
 .q{font-size:20px;font-weight:700;margin:18px 0}
-.scale{display:flex;gap:8px;flex-wrap:wrap}.scale button{flex:1;min-width:64px;padding:14px 6px;border-radius:12px;border:2px solid #e5d9c3;background:#fff;cursor:pointer;font-weight:600}
-.scale button.sel{border-color:#5b5bd6;background:#eef}
-.small{color:#666;font-size:14px}
+.scale{display:flex;gap:8px;flex-wrap:wrap}.scale button{flex:1;min-width:64px;padding:14px 6px;border-radius:8px;border:1px solid #c9c2ab;background:#fffdf8;cursor:pointer;font-weight:600;font-family:inherit}
+.scale button.sel{border-color:#0a1428;background:#eef3d8}
+.small{color:#5a637c;font-size:14px}
 """
 
 def page(path,title,desc,body,extra=""):
@@ -78,19 +90,27 @@ def verdict(s):
     return "Golden pair" if s>=88 else "Strong match" if s>=80 else "Good chemistry" if s>=72 else "Growth pair" if s>=64 else "Opposites attract — with effort"
 
 # ---------- HOME ----------
-type_cards="".join(f'<div class="card"><span class="badge" style="background:{t[3]}">{t[2]}</span><h3><a href="/mbti/{t[0].lower()}/">{t[0]} — {t[1]}</a></h3><p class="small">{t[4]}</p></div>' for t in TYPES)
+type_cards="".join(f'<div class="card"><span class="badge" style="color:{t[3]};border-color:{t[3]}">{t[2]}</span><h3><a href="/mbti/{t[0].lower()}/">{t[0]} — {t[1]}</a></h3><p class="small">{t[4]}</p></div>' for t in TYPES)
 home=f"""
-<section class="hero"><h1>What's your personality type?<br>Find out in 5 minutes — free.</h1>
-<p>Take our 60-question MBTI-style test, get your identity card and shareable poster, check compatibility with anyone, and discover which US city fits your soul.</p>
-<p style="margin:24px 0"><a class="btn" href="/mbti-test/">Start the free test →</a> <a class="btn2" href="/compatibility/">Check compatibility</a></p>
-<p class="small">Free · No sign-up · Results instantly · Know your type? <a href="/mbti-types/">Jump to your type</a></p></section>
-<h2>💞 MBTI Compatibility</h2><p>Pick two types and see your match score, strengths and friction points — or browse the full <a href="/compatibility/">compatibility chart</a>.</p>
+<section class="hero"><h1>Know your type.<br>Find your city.</h1>
+<p>Two tools, one personality: a free MBTI-style test with your identity card, and our city match that finds the US city where your type would truly thrive.</p>
+<div class="duo">
+<div class="card"><span class="kicker">Free · 5 minutes</span><h2>Free MBTI Test</h2>
+<p>60 questions. Your type, dimension percentages, identity card and a shareable poster — free, no sign-up.</p>
+<p><a class="btn" href="/mbti-test/">Start the free test</a></p>
+<p class="small">Know your type? <a href="/mbti-types/">Jump to your type</a> · <a href="/compatibility/">Check compatibility</a></p></div>
+<div class="card"><span class="kicker">City Match · #3 city free</span><h2>MBTI City Match</h2>
+<p>28 questions match you to US cities. Your <b>#3 city and its overview are free</b>. Unlock your <b>#1 and #2 cities</b> in full — plus neighborhoods and a relocation plan — for $9.99 one-time.</p>
+<p><a class="btn-city" href="/quiz">Find my city</a></p>
+<p class="small"><a href="/pricing">See what the report includes</a></p></div>
+</div></section>
+<h2>MBTI Compatibility</h2><p>Pick two types and see your match score, strengths and friction points — or browse the full <a href="/compatibility/">compatibility chart</a>.</p>
 <form onsubmit="location='/compatibility/'+document.getElementById('ca').value+'-'+document.getElementById('cb').value+'/';return false">
 <select id="ca">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
 <select id="cb">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
 <button class="btn" type="submit">See match</button></form>
-<h2>🧭 The 16 Personality Types</h2><div class="grid">{type_cards}</div>
-<h2>🏙️ Your Soul City</h2><p>Our original tool: match your type to the US city where you would truly thrive. Your #1 city is free; the full report with rankings and a relocation roadmap is $9.99 one-time.</p>
+<h2>The 16 Personality Types</h2><div class="grid">{type_cards}</div>
+<h2>Your Soul City</h2><p>Our original tool: match your type to the US city where you would truly thrive. Your #3 city and its overview are free. The paid report ($9.99 one-time) unlocks your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan.</p>
 <p><a class="btn2" href="/quiz">Find my city →</a></p>
 <h2>Learn the language</h2><p><a href="/mbti-letters-meaning/">What the 4 letters mean</a> · <a href="/mbti-meaning/">MBTI meaning</a> · <a href="/mbti-chart/">MBTI chart</a> · <a href="/mbti-colors/">MBTI colors</a> · <a href="/mbti-wheel/">MBTI wheel</a> · <a href="/mbti-characters/">MBTI characters</a></p>
 """
@@ -193,7 +213,7 @@ function finish(){{
  const bars=[['Extraversion',pct(sc.E),'Introversion'],['Intuition',pct(sc.N),'Sensing'],['Feeling',pct(sc.F),'Thinking'],['Judging',pct(sc.J),'Perceiving']]
   .map(x=>`<p><b>${{x[0]}} ${{x[1]}}%</b> vs ${{x[2]}} ${{100-x[1]}}%</p><div class="bar"><i style="width:${{x[1]}}%"></i></div>`).join('');
  r.innerHTML=`<div class="card" style="text-align:center;border-top:8px solid ${{d.color}}">
-  <span class="badge" style="background:${{d.color}}">${{d.group}}</span>
+  <span class="badge" style="color:${{d.color}};border-color:${{d.color}}">${{d.group}}</span>
   <div class="score" style="color:${{d.color}}">${{type}}</div><h2 style="margin:4px">${{d.nick}}</h2>
   <p>${{d.tag}}</p><p><i>“${{d.quote}}”</i></p></div>
   <h2>Your four dimensions</h2>${{bars}}
@@ -205,8 +225,7 @@ function finish(){{
 }}
 function poster(type){{
  const d=TD[type],c=document.getElementById('cv'),x=c.getContext('2d');
- const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,d.color);g.addColorStop(1,'#1c1c28');
- x.fillStyle=g;x.fillRect(0,0,1080,1350);x.fillStyle='#fff';x.textAlign='center';
+ x.fillStyle='#060e20';x.fillRect(0,0,1080,1350);x.fillStyle='#fff';x.textAlign='center';
  x.font='700 44px system-ui';x.fillText(d.group.toUpperCase(),540,220);
  x.font='800 260px system-ui';x.fillText(type,540,520);
  x.font='700 72px system-ui';x.fillText(d.nick,540,660);
@@ -234,7 +253,7 @@ for t in TYPES:
     code,nick,group,color,tag,desc,strengths,growth,love,friend,careers,city,chars,quote=t
     best=sorted([c for c in CODES if c!=code],key=lambda c:-compat_score(code,c))[:4]
     body=f"""
-<span class="badge" style="background:{color}">{group}</span>
+<span class="badge" style="color:{color};border-color:{color}">{group}</span>
 <h1>{code} — {nick}</h1><p><b>{tag}</b></p><p>{desc}</p>
 <p><i>“{quote}”</i></p>
 <p><a class="btn" href="/mbti-test/">Take the free test</a> <a class="btn2" href="/quiz">Find your soul city</a></p>
@@ -243,7 +262,7 @@ for t in TYPES:
 <h2>{code} in love</h2><p>{love}</p>
 <h2>{code} friendship</h2><p>{friend}</p>
 <h2>{code} careers</h2><ul>{''.join(f'<li>{c}</li>' for c in careers)}</ul>
-<h2>{code} soul city vibe</h2><p>{city} Take the <a href="/quiz">city match quiz</a> to get your personal #1 city free.</p>
+<h2>{code} soul city vibe</h2><p>{city} Take the <a href="/quiz">city match quiz</a> to see your #3 city free and unlock your #1 and #2 matches.</p>
 <h2>{code} character archetypes</h2><p>{', '.join(chars)}. See the full <a href="/mbti-characters/{code.lower()}/">{code} characters</a> page.</p>
 <h2>Best {code} compatibility matches</h2><div class="grid">
 {''.join(f'<div class="card"><h3><a href="/compatibility/{code.lower()}-{c.lower()}/">{code} + {c}</a></h3><p class="score" style="color:{color}">{compat_score(code,c)}%</p><p class="small">{verdict(compat_score(code,c))}</p></div>' for c in best)}
