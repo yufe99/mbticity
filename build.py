@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import os, itertools, html
+import os, itertools, html, json
 from data import TYPES, GROUPS
 import citypages
 ROOT=os.path.join(os.path.dirname(__file__),"site")
@@ -111,7 +111,9 @@ def page(path,title,desc,body,extra="",hero=None):
 <link rel="canonical" href="{canon}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canon}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://mbticity.com/assets/city.jpg"><meta property="og:image:alt" content="MBTI City — find the US city that fits your personality type">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{html.escape(title)}"><meta name="twitter:description" content="{html.escape(desc)}"><meta name="twitter:image" content="https://mbticity.com/assets/city.jpg">
+<script type="application/ld+json">{json.dumps({"@context":"https://schema.org","@type":"WebPage","name":title,"description":desc,"url":canon,"inLanguage":"en","isPartOf":{"@type":"WebSite","name":"MBTI City","url":"https://mbticity.com/"}})}</script>
 <link rel="icon" href="/favicon.png"><link rel="preload" as="image" href="/assets/city.jpg"><link rel="stylesheet" href="/assets/style.css">{extra}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T558GYCV8H"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-T558GYCV8H');</script>
