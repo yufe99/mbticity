@@ -13,10 +13,20 @@ plus the original Soul City match. Live: https://mbticity.com
 - Email capture: POST /api/email-capture (opt-in required) -> KV mbticity-emails
   (binding EMAILS). Result page share-card PNG + report preview, pricing
   free-vs-paid table and quiz micro-feedback are injected by worker.js PATCH.
-- Share guard (2026-12-29): old-app X/Facebook/TikTok/copy-link share buttons
-  are intercepted by worker.js PATCH — locked (free) results share only the
-  type + free #3 city (slug swapped to the #3 city id, never the paid #1
-  name/slug); paid results (app revealed #2) may share the #1 city.
+- Paywall root fix (2026-12-29): /result/* is server-rendered by worker.js,
+  not proxied to the old app. Ranking (type letters 8/2 vs 50-city E/N/T/J
+  scores, Euclidean) is computed in the worker; free pages contain only
+  type + #3 city in slug/DOM/meta/share, any other slug 302s to the #3
+  slug. #1/#2 render only after legacy /api/report token verifies paid
+  (token then stored in localStorage for return visits; pre-fix buyers
+  with only the old unlocked_* flag get a support-restore note).
+  Checkout: browser POSTs {mbti} to /result/checkout, worker resolves the
+  #1 city server-side and forwards to legacy /api/checkout ($9.99 set
+  there). Old bundle city scores are scrubbed in flight via the
+  /assets/index-*.js route (except /city/* referer). Quiz client-side
+  navigation to /result/... is forced to a full load by PATCH so the
+  slug swap happens. Note: /best-cities-for-[type]/ guides still publish
+  type-level fit-score top-5 (different formula) as SEO content.
 
 ## Build & deploy
 ```bash
