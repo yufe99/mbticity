@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import os, itertools, html
 from data import TYPES, GROUPS
+import citypages
 ROOT=os.path.join(os.path.dirname(__file__),"site")
 BASE="https://mbticity.com"
 BY={t[0]:t for t in TYPES}
@@ -9,26 +10,34 @@ urls=[]
 
 CSS="""
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-:root{--navy:#060e20;--lime:#cafd00;--cream:#f3ffca;--paper:#f7f5ef;--ink:#101a30;--mut:#5a637c}
+:root{--navy:#060e20;--lime:#cafd00;--cream:#eaffae;--paper:#f7f5ef;--ink:#101a30;--mut:#5a637c}
 *{box-sizing:border-box}
-body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px}
+body{margin:0;font-family:Manrope,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px;overflow-x:hidden}
 a{color:#3d5a00;text-decoration:none}a:hover{text-decoration:underline}
 header{position:sticky;top:0;z-index:50;background:rgba(6,14,32,.88);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
 .nav{max-width:1180px;margin:auto;display:flex;gap:26px;align-items:center;padding:18px 24px;flex-wrap:wrap}
-.logo{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:600;font-size:27px;color:#fff;letter-spacing:.01em}
+.logo{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:800;font-size:40px;line-height:1;color:#fff;letter-spacing:.01em}
 .logo span{color:var(--lime)}
 .nav a{color:#d7deef;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .nav a:hover{color:var(--lime);text-decoration:none}
-.nav .logo{margin-right:auto;text-transform:none;letter-spacing:0}
+.nav .logo{margin-right:auto;text-transform:none;letter-spacing:0;font-size:40px;font-weight:800;color:#fff}
+.nav .logo:hover{color:#fff}
 main{max-width:1180px;margin:auto;padding:56px 24px 96px}
 main.narrow{max-width:860px}
-/* ---- city hero (legacy Urban Soul look) ---- */
-.pagehero{position:relative;color:#fff;text-align:center;padding:104px 24px 92px;background:linear-gradient(180deg,rgba(6,14,32,.30) 0%,rgba(6,14,32,.48) 58%,rgba(6,14,32,.94) 100%),url("/assets/city.jpg") center 38%/cover no-repeat var(--navy)}
-.pagehero .inner{max-width:980px;margin:auto}
-.eyebrow{display:inline-block;font-family:"Space Grotesk",monospace;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--cream);border:1px solid rgba(243,255,202,.45);border-radius:999px;padding:8px 20px 8px 24px;background:rgba(6,14,32,.35)}
-.pagehero h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(42px,6.4vw,78px);line-height:1.04;letter-spacing:-.02em;margin:26px 0 20px;color:#fff}
-.pagehero h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:600;color:var(--cream);letter-spacing:0}
-.pagehero .sub{font-size:clamp(17px,2vw,20px);color:#e6ebf7;max-width:720px;margin:0 auto}
+/* ---- city hero (legacy Urban Soul look) ----
+   Legacy reference: skyline zoomed in so towers fill the frame (not the
+   whole aerial shrunk to fit), under a deep-blue frosted-glass haze.
+   ::before = enlarged, softened photo; ::after = translucent navy
+   gradient + backdrop blur (the frosted layer); text floats above. */
+.pagehero{position:relative;isolation:isolate;overflow:hidden;color:#fff;text-align:center;padding:104px 24px 92px;background:var(--navy)}
+.pagehero::before{content:"";position:absolute;inset:-4%;z-index:-2;background:url("/assets/city.jpg") center 30%/cover no-repeat;transform:scale(1.58);transform-origin:50% 12%;filter:blur(1.2px) saturate(.8) brightness(.82) contrast(.97)}
+.pagehero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(6,14,32,.66) 0%,rgba(6,14,32,.52) 34%,rgba(6,14,32,.62) 62%,rgba(6,14,32,.94) 100%);backdrop-filter:blur(2px) saturate(.88);-webkit-backdrop-filter:blur(2px) saturate(.88)}
+.pagehero h1,.pagehero .sub{text-shadow:0 2px 24px rgba(6,14,32,.55)}
+.pagehero .inner{position:relative;max-width:980px;margin:auto}
+.eyebrow{display:inline-block;font-family:"Space Grotesk",monospace;font-size:12px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:#efffb8;border:1px solid rgba(239,255,184,.55);border-radius:999px;padding:8px 20px 8px 24px;background:rgba(84,96,52,.38);backdrop-filter:blur(6px)}
+.pagehero h1{font-family:Manrope,sans-serif;font-weight:800;font-size:clamp(44px,6.6vw,82px);line-height:.98;letter-spacing:-.035em;margin:26px 0 22px;color:#ffffff}
+.pagehero h1 em{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:800;font-size:1.1em;color:#eaffae;letter-spacing:-.02em}
+.pagehero .sub{font-size:clamp(17px,2vw,20px);color:#bcc8e2;max-width:720px;margin:0 auto}
 .pagehero .sub b{color:var(--lime)}
 .herocta{margin-top:38px;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 .heronote{margin-top:20px;font-size:14px;color:rgba(230,235,247,.75)}
@@ -67,7 +76,7 @@ td a{font-weight:700}
 select,input{padding:14px 18px;border-radius:999px;border:1.5px solid #c9c2ab;background:#fffdf8;font-size:16px;font-family:inherit;font-weight:600}
 form.pick{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:24px 0}
 footer{background:var(--navy);color:#a3aac4;padding:64px 24px 48px;text-align:center;font-size:14.5px}
-footer .flogo{font-family:Newsreader,Georgia,serif;font-style:italic;font-size:30px;color:#fff;margin-bottom:14px}
+footer .flogo{font-family:Newsreader,Georgia,serif;font-style:italic;font-weight:800;font-size:42px;line-height:1;color:#fff;margin-bottom:14px}
 footer .flogo span{color:var(--lime)}
 footer a{margin:0 10px;color:#c9d2e8}
 .score{font-family:Newsreader,Georgia,serif;font-size:76px;font-weight:600;line-height:1}
@@ -82,7 +91,7 @@ footer a{margin:0 10px;color:#c9d2e8}
 .feats h3{font-size:21px;margin:0 0 8px;color:#0a1428}
 .feats h3 span{color:#5c7a00}
 .feats p{color:#46506a;margin:0}
-@media(max-width:640px){.pagehero{padding:72px 18px 64px}main{padding:40px 18px 72px}.nav{gap:16px;padding:14px 18px}}
+@media(max-width:640px){.pagehero{padding:72px 18px 64px}.pagehero::before{transform:scale(1.34)}main{padding:40px 18px 72px}.nav{gap:16px;padding:14px 18px}.nav .logo{font-size:34px}}
 """
 
 def page(path,title,desc,body,extra="",hero=None):
@@ -103,16 +112,17 @@ def page(path,title,desc,body,extra="",hero=None):
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canon}">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/assets/style.css">{extra}
+<link rel="icon" href="/favicon.png"><link rel="preload" as="image" href="/assets/city.jpg"><link rel="stylesheet" href="/assets/style.css">{extra}
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T558GYCV8H"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-T558GYCV8H');</script>
+<script>if(location.hostname==="mbticity.com"||location.hostname==="www.mbticity.com"){{(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zk6o22tvy5");}}</script>
 </head><body>
 <header><nav class="nav"><a class="logo" href="/">MBTI<span>City</span></a>
 <a href="/mbti-test/">Free Test</a><a href="/mbti-types/">16 Types</a><a href="/compatibility/">Compatibility</a>
-<a href="/mbti-characters/">Characters</a><a href="/quiz">City Match</a><a href="/pricing">Pricing</a></nav></header>
+<a href="/mbti-characters/">Characters</a><a href="/quiz">City Match</a><a href="/mbti-relocation-guide/">City Guides</a><a href="/pricing">Pricing</a></nav></header>
 {hero_html}<main>{body}</main>
 <footer><div class="flogo">MBTI<span>City</span></div><p>MBTI City — free personality tools for self-discovery and fun. Not affiliated with the official MBTI® assessment; entertainment and self-exploration only, not for hiring or diagnosis.</p>
-<p><a href="/mbti-test/">Test</a><a href="/mbti-types/">Types</a><a href="/compatibility/">Compatibility</a><a href="/mbti-characters/">Characters</a><a href="/quiz">City Match</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/methodology">Methodology</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></p>
+<p><a href="/mbti-test/">Test</a><a href="/mbti-types/">Types</a><a href="/compatibility/">Compatibility</a><a href="/mbti-compatibility-chart/">Chart</a><a href="/mbti-compatibility-test/">Match Test</a><a href="/mbti-characters/">Characters</a><a href="/quiz">City Match</a><a href="/mbti-relocation-guide/">Relocation Guide</a><a href="/most-introverted-cities-usa/">Introvert Cities</a><a href="/best-cities-for-extroverts/">Extrovert Cities</a><a href="/pricing">Pricing</a><a href="/blog">Blog</a><a href="/methodology">Methodology</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></p>
 <p>Contact: hello@mbticity.com</p></footer></body></html>"""
     open(os.path.join(d,"index.html"),"w").write(doc)
 
@@ -133,25 +143,21 @@ def verdict(s):
 type_cards="".join(f'<div class="card"><span class="badge" style="color:{t[3]};border-color:{t[3]}">{t[2]}</span><h3><a href="/mbti/{t[0].lower()}/">{t[0]} — {t[1]}</a></h3><p class="small">{t[4]}</p></div>' for t in TYPES)
 home_hero=f"""
 <section class="pagehero"><div class="inner">
-<span class="eyebrow">Urban DNA Analysis</span>
-<h1>Know Your Type.<br><em>Find Your City.</em></h1>
-<p class="sub">Two tools, one personality: a free MBTI-style test with your identity card, and our city match that pairs your type with the US city where you would truly thrive.</p>
-<div class="duo">
-<div class="card"><span class="kicker">Free \u00b7 5 minutes</span><h2>Free MBTI Test</h2>
-<p>60 questions. Your type, dimension percentages, identity card and a shareable poster \u2014 free, no sign-up.</p>
-<p><a class="btn-ghost" href="/mbti-test/">Start the free test</a></p>
-<p class="small">Know your type? <a href="/mbti-types/">Jump to your type</a> \u00b7 <a href="/compatibility/">Check compatibility</a></p></div>
-<div class="card"><span class="kicker">City Match \u00b7 #3 city free</span><h2>MBTI City Match</h2>
-<p>28 questions match you to 50 US cities. Your <b>#3 city is free</b>. Unlock your <b>#1 and #2 cities</b> in full \u2014 neighborhoods and a relocation plan \u2014 for $9.99 one-time.</p>
-<p><a class="btn-city" href="/quiz">Find my city</a></p>
-<p class="small"><a href="/pricing">See what the report includes</a></p></div>
-</div></div></section>
+<span class="eyebrow">URBAN DNA ANALYSIS</span>
+<h1>Which US City<br><em>Fits You Best?</em></h1>
+<p class="sub">Discover the US city that perfectly aligns with your personality. Our algorithm pairs your MBTI traits with the unique energy of 50 major metropolitan hubs.</p>
+<div class="herocta">
+<a class="btn-city" href="/quiz">TAKE THE FREE 2-MINUTE TEST \u2192</a>
+<a class="btn-ghost" href="/mbti-test/">FREE MBTI TEST \u00b7 60 QUESTIONS</a>
+</div>
+<p class="heronote">Free to take, no card needed. Your #3 city is free \u2014 see what the full report costs to unlock #1 and #2.</p>
+</div></section>
 """
 home=f"""
 <div class="feats">
-<div><h3><span>\u2726</span> MBTI Powered</h3><p>We use the Myers-Briggs framework to analyze your psychological preferences \u2014 whether you are an INTJ seeking intellectual hubs or an ENFP looking for creative energy.</p></div>
-<div><h3><span>\u27a4</span> 50 US Cities</h3><p>From the fast-paced streets of New York City to the artistic sanctuary of Santa Fe, we have indexed 50 major US metropolitan areas across 4 psychological dimensions.</p></div>
-<div><h3><span>\u2756</span> Relocation Roadmap</h3><p>Do not just find a city; find a new life. The full report goes deeper: neighborhoods, job market and social scene for each matched city.</p></div>
+<div><h3><span>\u2726</span> MBTI Powered</h3><p>We use the Myers-Briggs Type Indicator (MBTI) to analyze your psychological preferences. Whether you\u2019re an INTJ seeking intellectual hubs or an ENFP looking for creative energy, our algorithm finds your match.</p></div>
+<div><h3><span>\u27a4</span> 50 US Cities</h3><p>From the fast-paced streets of New York City to the artistic sanctuary of Santa Fe, we\u2019ve indexed 50 major US metropolitan areas across 4 psychological dimensions to ensure a perfect fit.</p></div>
+<div><h3><span>\u2756</span> Relocation Roadmap</h3><p>Don\u2019t just find a city; find a new life. The full report goes deeper: neighborhoods, job market and social scene for each matched city.</p></div>
 </div>
 <h2>MBTI Compatibility</h2><p class="lede">Pick two types and see your match score, strengths and friction points \u2014 or browse the full <a href="/compatibility/">compatibility chart</a>.</p>
 <form class="pick" onsubmit="location='/compatibility/'+document.getElementById('ca').value+'-'+document.getElementById('cb').value+'/';return false">
@@ -161,7 +167,7 @@ home=f"""
 <h2>The 16 Personality Types</h2><div class="grid">{type_cards}</div>
 <h2>Your Soul City</h2><p class="lede">Our original tool: match your type to the US city where you would truly thrive. Your #3 city and its overview are free. The paid report ($9.99 one-time) unlocks your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan.</p>
 <p><a class="btn-city" href="/quiz">Find my city</a></p>
-<h2>Learn the language</h2><p><a href="/mbti-letters-meaning/">What the 4 letters mean</a> \u00b7 <a href="/mbti-meaning/">MBTI meaning</a> \u00b7 <a href="/mbti-chart/">MBTI chart</a> \u00b7 <a href="/mbti-colors/">MBTI colors</a> \u00b7 <a href="/mbti-wheel/">MBTI wheel</a> \u00b7 <a href="/mbti-characters/">MBTI characters</a></p>
+<h2>Learn the language</h2><p><a href="/mbti-letters-meaning/">What the 4 letters mean</a> \u00b7 <a href="/mbti-meaning/">MBTI meaning</a> \u00b7 <a href="/mbti-chart/">MBTI chart</a> \u00b7 <a href="/mbti-colors/">MBTI colors</a> \u00b7 <a href="/mbti-wheel/">MBTI wheel</a> \u00b7 <a href="/mbti-characters/">MBTI characters</a> \u00b7 <a href="/mbti-compatibility-chart/">Compatibility chart</a> \u00b7 <a href="/mbti-compatibility-test/">Compatibility test</a> \u00b7 <a href="/best-careers-for-intj/">Best careers by type</a> \u00b7 <a href="/best-cities-for-intj/">Best cities by type</a> \u00b7 <a href="/most-introverted-cities-usa/">Most introverted cities</a> \u00b7 <a href="/best-cities-for-extroverts/">Best cities for extroverts</a> \u00b7 <a href="/mbti-relocation-guide/">Relocation guide</a></p>
 """
 page("/","MBTI Test Free — 16 Types, Compatibility & Your Soul City | MBTI City",
  "Free 60-question MBTI-style personality test with identity card and shareable poster. Explore all 16 types, compatibility chart and your perfect US city match.",home,hero=home_hero)
@@ -245,7 +251,8 @@ const labels=["Strongly disagree","Disagree","Slightly disagree","Neutral","Slig
 function render(){{
  if(i>=Q.length) return finish();
  document.getElementById('prog').style.width=(i/Q.length*100)+'%';
- document.getElementById('count').textContent='Question '+(i+1)+' of '+Q.length;
+ const fb=i===0?'Answer honestly \u2014 first instinct is usually right.':i===15?'Quarter done \u2014 your pattern is emerging.':i===30?'Halfway \u2014 keep going, no wrong answers.':i===45?'Three quarters \u2014 almost there.':i===59?'Last one \u2014 your result is next.':'';
+ document.getElementById('count').textContent='Question '+(i+1)+' of '+Q.length+(fb?' \u00b7 '+fb:'');
  document.getElementById('qtext').textContent=Q[i][1];
  const s=document.getElementById('scale'); s.innerHTML='';
  labels.forEach((l,v)=>{{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{{ans.push(v-3);i++;render();}};s.appendChild(b);}});
@@ -311,7 +318,7 @@ for t in TYPES:
 <h2>{code} in love</h2><p>{love}</p>
 <h2>{code} friendship</h2><p>{friend}</p>
 <h2>{code} careers</h2><ul>{''.join(f'<li>{c}</li>' for c in careers)}</ul>
-<h2>{code} soul city vibe</h2><p>{city} Take the <a href="/quiz">city match quiz</a> to see your #3 city free and unlock your #1 and #2 matches.</p>
+<h2>{code} soul city vibe</h2><p>{city} See the <a href="/best-cities-for-{code.lower()}/">best cities for {code}</a>, or take the <a href="/quiz">city match quiz</a> to see your #3 city free and unlock your #1 and #2 matches.</p>
 <h2>{code} character archetypes</h2><p>{', '.join(chars)}. See the full <a href="/mbti-characters/{code.lower()}/">{code} characters</a> page.</p>
 <h2>Best {code} compatibility matches</h2><div class="grid">
 {''.join(f'<div class="card"><h3><a href="/compatibility/{code.lower()}-{c.lower()}/">{code} + {c}</a></h3><p class="score" style="color:{color}">{compat_score(code,c)}%</p><p class="small">{verdict(compat_score(code,c))}</p></div>' for c in best)}
@@ -412,6 +419,148 @@ page("/mbti-wheel/","MBTI Wheel — The 16 Types in a Circle",
 <p><a class="btn" href="/mbti-test/">Take the free test</a> <a class="btn2" href="/compatibility/">Compatibility chart</a></p>""",
  hero=("MBTI Wheel","Sixteen Types, <em>One Circle</em>","Neighbors share three letters; opposites share none \u2014 your opposite is your growth mirror."))
 
+# ---------- NEW LOW-KD PAGES (2026-12-26) ----------
+# /mbti-compatibility-chart/ hub (mbti compatibility chart 2900/mo KD13)
+best_pairs=sorted([(compat_score(a,b),a,b) for a in CODES for b in CODES if a<b],reverse=True)[:8]
+page("/mbti-compatibility-chart/","MBTI Compatibility Chart — All 16×16 Match Scores & Best Pairs",
+ "The full MBTI compatibility chart: every pair of the 16 types scored in one 16x16 matrix, plus the best matches, golden pairs and how to read your score.",
+ f"""<p class="lede">One chart, all 256 combinations. Find your row, find their column, click the score for the full love, friendship and work breakdown.</p>
+<form class="pick" onsubmit="location='/compatibility/'+document.getElementById('ca').value+'-'+document.getElementById('cb').value+'/';return false">
+<select id="ca">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
+<select id="cb">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
+<button class="btn" type="submit">See our match</button>
+<a class="btn2" href="/mbti-test/">Don't know your type? Free test</a></form>
+{chart}
+<h2>How to read this compatibility chart</h2>
+<p>Scores run from the low 50s to the mid 90s and weigh four things: shared worldview (N/S — do you take in information the same way?), thinking–feeling balance (does one bring logic while the other brings heart?), energy balance (E/I — how you recharge), and lifestyle sync (J/P — how you organize daily life). <b>88+</b> is a golden pair, <b>80–87</b> a strong match, <b>72–79</b> good chemistry, <b>64–71</b> a growth pair, and below that an opposites-attract pairing that works when both people translate for each other.</p>
+<p>A lower score is not a breakup verdict. It marks where two types must explain themselves instead of assuming. Plenty of long, happy couples sit in the 60s — they just communicate on purpose. And a 90+ pair can still fail if neither person does the work. Use the chart to find your friction points early, then read your pair page for exactly where they show up.</p>
+<h2>Best MBTI compatibility matches on the chart</h2><div class="grid">
+{''.join(f'<div class="card"><h3><a href="/compatibility/{a.lower()}-{b.lower()}/">{a} + {b}</a></h3><p class="score">{s}%</p><p class="small">{verdict(s)} — {BY[a][1]} meets {BY[b][1]}</p></div>' for s,a,b in best_pairs)}
+</div>
+<h2>Compatibility by family</h2>
+<p><b>Analysts (NT)</b> — INTJ, INTP, ENTJ, ENTP — pair most easily with Diplomats who share their intuition but soften the delivery. <b>Diplomats (NF)</b> — INFJ, INFP, ENFJ, ENFP — click with anyone who takes feelings and meaning seriously. <b>Sentinels (SJ)</b> — ISTJ, ISFJ, ESTJ, ESFJ — build the steadiest long-term matches with each other and with Explorers who respect their structure. <b>Explorers (SP)</b> — ISTP, ISFP, ESTP, ESFP — thrive with partners who join the adventure instead of scheduling it away.</p>
+<p><a class="btn" href="/mbti-compatibility-test/">Try the compatibility test</a> <a class="btn2" href="/compatibility/">Compatibility hub</a> <a class="btn2" href="/mbti-types/">All 16 types</a></p>
+<p class="small">More tools: <a href="/mbti-chart/">MBTI chart</a> · <a href="/mbti-wheel/">MBTI wheel</a> · <a href="/mbti-colors/">MBTI colors</a> · <a href="/mbti-characters/">MBTI characters</a> · <a href="/quiz">City match</a></p>""",
+ hero=("Compatibility Chart \u00b7 16\u00d716","MBTI Compatibility <em>Chart</em>","Every pair of the 16 types, scored in one matrix. Click any cell for love, friendship and work \u2014 free, no sign-up."))
+
+# /mbti-compatibility-test/ landing (mbti compatibility test 140/mo KD14)
+page("/mbti-compatibility-test/","MBTI Compatibility Test — Check Your Match Score Free",
+ "Free MBTI compatibility test and calculator: pick two types, get your match score instantly, then read the full love, friendship and work breakdown.",
+ f"""<p class="lede">Pick your type and theirs. Your match score appears instantly \u2014 then open the full breakdown for love, friendship and work.</p>
+<div class="card" style="text-align:center">
+<form class="pick" style="justify-content:center" onsubmit="return calcMatch()">
+<select id="ta">{''.join(f'<option value="{c}">{c} — {BY[c][1]}</option>' for c in CODES)}</select>
+<span style="font-size:24px;font-weight:800">+</span>
+<select id="tb">{''.join(f'<option value="{c}">{c} — {BY[c][1]}</option>' for c in CODES)}</select>
+<button class="btn" type="submit">Calculate match</button></form>
+<div id="mres"></div></div>
+<script>
+function compatScore(a,b){{let s=62;if(a[1]===b[1])s+=10;if(a[2]!==b[2])s+=6;if(a[0]!==b[0])s+=5;if(a[3]===b[3])s+=5;if(a===b)s=78;return Math.max(52,Math.min(96,s));}}
+function verdict(s){{return s>=88?'Golden pair':s>=80?'Strong match':s>=72?'Good chemistry':s>=64?'Growth pair':'Opposites attract — with effort';}}
+function calcMatch(){{const a=document.getElementById('ta').value,b=document.getElementById('tb').value,s=compatScore(a,b);
+document.getElementById('mres').innerHTML='<div class="score">'+s+'%</div><p><b>'+a+' + '+b+' — '+verdict(s)+'</b></p><div class="bar"><i style="width:'+s+'%"></i></div><p style="margin-top:20px"><a class="btn" href="/compatibility/'+a.toLowerCase()+'-'+b.toLowerCase()+'/">Read the full '+a+' + '+b+' breakdown</a></p>';return false;}}
+</script>
+<h2>How this compatibility calculator works</h2>
+<p>The score weighs the four preference pairs: shared worldview (N/S), thinking–feeling balance (T/F), energy balance (E/I) and lifestyle sync (J/P). Pairs who see the world the same way start ahead; pairs who decide differently balance each other; matched energy and lifestyle keep daily friction low. It is the same scoring behind our <a href="/mbti-compatibility-chart/">full 16×16 compatibility chart</a>, so your result here matches every pair page on the site.</p>
+<h2>Don't know one of the types?</h2>
+<p>Take the <a href="/mbti-test/">free 60-question MBTI test</a> first \u2014 five minutes, instant result, shareable identity card. Send the link to your partner or friend, compare letters, then come back and run the calculator. Guessing types from vibes is fun; testing is better.</p>
+<h2>What a good score does and doesn't mean</h2>
+<p>A high score means low translation cost: you probably want similar weekends, similar conversations and similar futures. A lower score means more translation, not less love \u2014 it tells you exactly which preference pair will need explicit communication. Read your pair page's friction section before you judge the number.</p>
+<p><a class="btn-city" href="/mbti-test/">Take the free test</a> <a class="btn2" href="/mbti-compatibility-chart/">Full chart</a> <a class="btn2" href="/quiz">Find your soul city</a></p>
+<p class="small">More: <a href="/compatibility/">Compatibility hub</a> · <a href="/mbti-types/">16 types</a> · <a href="/mbti-letters-meaning/">Letters meaning</a> · <a href="/pricing">Pricing</a></p>""",
+ hero=("Compatibility Test \u00b7 Free Calculator","MBTI Compatibility <em>Test</em>","Two types in, one match score out \u2014 instantly, free. Then read exactly where you click and where you clash."))
+
+# ---------- CAREERS PAGES (intj careers 1900/mo KD29 cluster) ----------
+CAREER_EXTRA={
+"Analysts":["Product manager","University researcher","Technical writer"],
+"Diplomats":["Life coach","Content creator","Human resources partner"],
+"Sentinels":["Quality assurance lead","Banking / finance specialist","School administrator"],
+"Explorers":["Real estate agent","Fitness coach","Field technician"],
+}
+CAREER_DETAIL={
+"INTJ":("autonomy, deep-focus time and a hard problem worth solving; micromanagement and performative meetings drain you fast",
+ ["Cold-call sales","Repetitive data entry","Customer-service scripts","Open-plan chaos with no quiet room"],
+ "Sell the system, not yourself: INTJs advance by showing the plan works, then letting results negotiate."),
+"INTP":("flexible hours, interesting problems and permission to explore; rigid process for its own sake is your kryptonite",
+ ["Strictly scripted roles","High-volume phone support","Rigid hierarchy with no debate","Purely repetitive assembly work"],
+ "Ship the 80% version: INTP careers stall on unfinished brilliance, not on ability."),
+"ENTJ":("a team to lead, targets to hit and room to restructure what is broken; being a cog in someone else's slow machine frustrates you",
+ ["Solo repetitive work","Roles with no decision authority","Slow consensus-only cultures","Detail-only bookkeeping"],
+ "Invest in listening tours before reorganizing: ENTJs who win loyalty early move twice as fast later."),
+"ENTP":("variety, debate and new problems weekly; once a role becomes routine maintenance, your energy leaves before you do",
+ ["Repetitive processing jobs","Strict rule-bound bureaucracy","Long solitary detail work","Roles with no audience or feedback"],
+ "Pair with a finisher: ENTPs create the most value when someone else owns the last 10%."),
+"INFJ":("meaningful work, one-on-one depth and a mission you believe in; cynical, purely transactional environments wear you down",
+ ["High-pressure cold sales","Soulless call-center quotas","Cutthroat commission-only roles","Chaotic workplaces with no purpose"],
+ "Protect recovery time like a meeting: INFJs burn out from caring, not from workload."),
+"INFP":("creative freedom, values alignment and gentle pacing; work that violates your ethics will quietly break your motivation",
+ ["Aggressive sales targets","Rigid corporate ladder politics","High-conflict negotiation roles","Soulless repetitive processing"],
+ "Monetize the craft early: INFPs thrive when the art pays before perfectionism talks them out of it."),
+"ENFJ":("people to develop, a team to rally and visible impact; isolated solo work with no human feedback starves you",
+ ["Solitary data processing","Purely technical back-room roles","Cynical, low-trust cultures","Work with no one to mentor"],
+ "Say no on purpose: ENFJ careers grow when helping everyone stops crowding out your own goals."),
+"ENFP":("new people, new ideas and freedom to improvise; a fixed desk, fixed script and fixed routine is a slow leak",
+ ["Repetitive admin processing","Strict compliance-only roles","Isolated night-shift work","Rigid, no-questions hierarchies"],
+ "Build tiny systems around your spark: ENFPs who automate the boring parts keep the fun parts."),
+"ISTJ":("clear expectations, proven methods and work that visibly matters; constant pivoting and vague goals frustrate you",
+ ["Chaotic startup roles with no process","Improvisational sales","Roles judged on hype over accuracy","Constantly shifting priorities"],
+ "Document your reliability: ISTJs get promoted when decision-makers can see the record, not just feel it."),
+"ISFJ":("a stable team, people to care for and appreciation for detail; harsh, impersonal, high-turnover environments drain you",
+ ["Aggressive commission sales","High-conflict collections work","Impersonal mass-processing roles","Cutthroat competitive floors"],
+ "Ask before you are empty: ISFJs advance when they claim credit and boundaries early."),
+"ESTJ":("clear authority, measurable results and a team that executes; indecision and endless consensus meetings test your patience",
+ ["Vague, unstructured creative roles","Solo work with no team","Cultures that punish directness","Roles with no measurable output"],
+ "Add a feelings check to the checklist: ESTJs who read the room keep the team they built."),
+"ESFJ":("a warm team, community impact and appreciation; cold, isolated or thankless work quickly dims your energy",
+ ["Solitary technical back-room work","Harsh commission-only sales","Impersonal data processing","High-conflict adversarial roles"],
+ "Guard your calendar: ESFJ careers flourish when hosting everyone stops meaning neglecting yourself."),
+"ISTP":("hands-on problems, autonomy and tools that work; endless meetings about work instead of work itself will bore you out",
+ ["Scripted customer-service roles","Meeting-heavy middle management","Repetitive paperwork processing","Micromanaged assembly lines"],
+ "Write it down once: ISTPs multiply their value when the fix becomes a guide others can reuse."),
+"ISFP":("beauty, freedom and work you can feel; rigid, ugly, purely metric-driven environments quietly crush your motivation",
+ ["High-pressure sales floors","Rigid bureaucratic processing","Harsh, critical management cultures","Repetitive cubicle data work"],
+ "Price the craft like a professional: ISFPs grow when kindness stops discounting their work."),
+"ESTP":("action, people and fast feedback; slow, solitary, theory-only work feels like being benched",
+ ["Long solitary research roles","Repetitive back-office processing","Slow bureaucratic approval chains","Work with no visible scoreboard"],
+ "Pause for the second move: ESTPs who check consequences once keep the wins they grab."),
+"ESFP":("people, variety and applause; isolated, repetitive, no-audience work drains your famous energy fast",
+ ["Solitary data entry","Rigid back-room processing","Night-shift isolation work","Heavily scripted, no-improv roles"],
+ "Automate the boring 20%: ESFP careers last when systems catch what enthusiasm drops."),
+}
+for t in TYPES:
+    code,nick,group,color,tag,desc,strengths,growth,love,friend,careers,city,chars,quote=t
+    env,avoid,tip=CAREER_DETAIL[code]
+    top=careers+CAREER_EXTRA[group]
+    why={
+     "Analysts":"rewards systems thinking and independent judgment",
+     "Diplomats":"rewards empathy, meaning and people insight",
+     "Sentinels":"rewards reliability, order and follow-through",
+     "Explorers":"rewards action, adaptability and real-world skill",
+    }[group]
+    body=f"""
+<p class="lede">The best careers for {code} ({nick}) are roles that use {', '.join(strengths[:2]).lower()} every day \u2014 and keep you far from work that fights your wiring. Here is the ranked list, why each fits, and the jobs {code}s should avoid.</p>
+<p><a class="btn" href="/mbti-test/">Not sure you're {code}? Free test</a> <a class="btn2" href="/mbti/{code.lower()}/">{code} full guide</a></p>
+<h2>Best careers for {code}: top {len(top)}</h2>
+<div class="grid">{''.join(f'<div class="card"><span class="badge" style="color:{color};border-color:{color}">#{i+1}</span><h3>{c}</h3><p class="small">Fits {code} because it {why}, and lets {strengths[i%len(strengths)].lower()} show up in the work itself \u2014 not just in meetings about the work.</p></div>' for i,c in enumerate(top))}</div>
+<h2>Why these careers fit {code}</h2>
+<p>{desc} At work that means you do your best in environments with {env}. Roles on the list above share that shape: they pay for {strengths[0].lower()} and {strengths[1].lower()}, and they rarely punish you for how you naturally operate.</p>
+<p>Your growth edge matters for career choice too: {growth} Pick roles where that edge is a stretch you can practice, not a daily requirement that exhausts you.</p>
+<h2>Careers {code} should avoid</h2>
+<ul>{''.join(f'<li><b>{a}</b> \u2014 fights your need for {env.split(";")[0]}.</li>' for a in avoid)}</ul>
+<p>Plenty of {code}s survive these jobs; few thrive in them for long. If you are in one now, the exit is usually toward the same industry in a role with more of what the top list offers.</p>
+<h2>{code} career tip</h2><p class="quote">{tip}</p>
+<h2>Where should a {code} live for work?</h2><p>{city} See the <a href="/best-cities-for-{code.lower()}/">best cities for {code}</a>. Your #3 matched city is free in the <a href="/quiz">city match quiz</a>; the $9.99 report unlocks your #1 and #2 cities with neighborhood picks and a relocation plan \u2014 see <a href="/pricing">pricing</a>.</p>
+<p><a class="btn-city" href="/quiz">Find my soul city</a> <a class="btn2" href="/mbti-compatibility-chart/">Compatibility chart</a></p>
+<h2>Best careers for other types</h2>
+<p class="small">{' · '.join(f'<a href="/best-careers-for-{c.lower()}/">{c} careers</a>' for c in CODES if c!=code)}</p>
+<p class="small">More {code}: <a href="/mbti/{code.lower()}/">type guide</a> · <a href="/mbti-characters/{code.lower()}/">characters</a> · <a href="/compatibility/">compatibility</a> · <a href="/mbti-types/">all 16 types</a></p>"""
+    page(f"/best-careers-for-{code.lower()}/",f"Best Careers for {code} — Top Jobs & Careers to Avoid",
+     f"Best careers for {code} ({nick}): top {len(top)} jobs that fit your strengths, why they work, careers {code} should avoid, and where to live for them.",body,
+     hero=(group+" \u00b7 Careers",f"Best Careers for <em>{code}</em>",f"{nick}: top jobs that pay for {strengths[0].lower()} \u2014 and the careers to avoid."))
+
+
+citypages.register(page, BY, CODES)
+
 # assets + sitemap
 os.makedirs(os.path.join(ROOT,"assets"),exist_ok=True)
 open(os.path.join(ROOT,"assets","style.css"),"w").write(CSS)
@@ -422,7 +571,7 @@ old=["/pricing","/blog","/methodology","/terms","/privacy","/quiz",
 allurls=sorted(set(urls)) + [u+"/" if not u.endswith("/") else u for u in old]
 sm='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
 for u in allurls:
-    sm+=f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-25</lastmod></url>\n"
+    sm+=f"<url><loc>{BASE}{u}</loc><lastmod>2026-12-29</lastmod></url>\n"
 sm+="</urlset>\n"
 open(os.path.join(ROOT,"sitemap.xml"),"w").write(sm)
 print("pages",len(urls),"sitemap",len(allurls))
