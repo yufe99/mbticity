@@ -13,6 +13,10 @@ plus the original Soul City match. Live: https://mbticity.com
 - Email capture: POST /api/email-capture (opt-in required) -> KV mbticity-emails
   (binding EMAILS). Result page share-card PNG + report preview, pricing
   free-vs-paid table and quiz micro-feedback are injected by worker.js PATCH.
+- Share guard (2026-12-29): old-app X/Facebook/TikTok/copy-link share buttons
+  are intercepted by worker.js PATCH — locked (free) results share only the
+  type + free #3 city (slug swapped to the #3 city id, never the paid #1
+  name/slug); paid results (app revealed #2) may share the #1 city.
 
 ## Build & deploy
 ```bash
