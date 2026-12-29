@@ -7,6 +7,11 @@
 // (free #3 first, #1/#2 blurred "Hidden Match"), masks title/meta city
 // name while locked, and restores everything once unlocked (paid state is
 // detected from the app revealing the #2 name). Checkout is untouched.
+// Share guard (2026-12-29): the old app's X share text names the paid #1
+// city and its share buttons copy the result URL (slug = #1 city id), so a
+// free user could self-expose the paid answer by sharing. The injected
+// script intercepts those buttons and shares only type + free #3 city
+// (slug swapped to the #3 id); paid users may share their #1.
 const PATCH = `<script>
 (function(){
   var FREE_PAID = "Free: your #3 matched city and its overview, shown above. " +
@@ -289,6 +294,80 @@ const PATCH = `<script>
     }
     return "";
   }
+  // ---- share guard: never let a locked (free) result share the paid #1
+  // city name or the #1 slug. Paid = app revealed the #2 name (same signal
+  // as patchResult); anything ambiguous fails closed to #3 / /quiz.
+  var CITY_IDS = {"New York City":"nyc","San Francisco":"san-francisco","Austin":"austin","Seattle":"seattle","Portland":"portland","Los Angeles":"los-angeles","Chicago":"chicago","Boston":"boston","Denver":"denver","Miami":"miami","Nashville":"nashville","Washington":"washington-dc","New Orleans":"new-orleans","Charlotte":"charlotte","Salt Lake City":"salt-lake-city","Atlanta":"atlanta","San Diego":"san-diego","Minneapolis":"minneapolis","Las Vegas":"las-vegas","Santa Fe":"santa-fe","Boulder":"boulder","Savannah":"savannah","Raleigh":"raleigh","Honolulu":"honolulu","Pittsburgh":"pittsburgh","Asheville":"asheville","Philadelphia":"philadelphia","Detroit":"detroit","Dallas":"dallas","Phoenix":"phoenix","St. Louis":"st-louis","San Antonio":"san-antonio","Columbus":"columbus","Indianapolis":"indianapolis","Madison":"madison","Omaha":"omaha","Boise":"boise","Burlington":"burlington","Charleston":"charleston","Richmond":"richmond","Providence":"providence","Anchorage":"anchorage","Tucson":"tucson","Ann Arbor":"ann-arbor","Reno":"reno","Bend":"bend","Oklahoma City":"oklahoma-city","Memphis":"memphis","Palo Alto":"palo-alto","Santa Barbara":"santa-barbara"};
+  function shareInfo(){
+    patchResult(); // mask/reveal state must be current before reading names
+    var parts=location.pathname.split("/");
+    var type=(parts[2]||"").toUpperCase();
+    if(!/^[A-Z]{4}$/.test(type)) type="";
+    var found=rankSections(), unlocked=false, name1="", name3=freeCityName();
+    if(found){
+      var h1=found.byRank["1"].querySelector("h3");
+      var h2=found.byRank["2"].querySelector("h3");
+      unlocked=!!(h2 && h2.textContent.trim() && h2.textContent.trim()!=="Hidden Match");
+      if(unlocked && h1 && h1.textContent.trim()!=="Hidden Match") name1=h1.textContent.trim();
+    }
+    var url, text;
+    if(unlocked && name1){
+      url=location.origin+location.pathname; // strip ?paid/token query
+      text="I just found my best-fit US city!"+(type?(" My MBTI is "+type):"")+
+        " and my top match is "+name1+". Find yours at "+url;
+    } else {
+      var id3=name3?CITY_IDS[name3]:null;
+      url=(type&&id3)?("https://mbticity.com/result/"+type.toLowerCase()+"/"+id3)
+                      :"https://mbticity.com/quiz";
+      text="I just took the MBTI City Match quiz!"+(type?(" My MBTI is "+type+"."):"")+
+        (name3?(" My free #3 matched city is "+name3+" \\u2014 my #1 and #2 cities are still locked."):"")+
+        " Find your city match at "+url;
+    }
+    return {url:url,text:text};
+  }
+  if(!window.__mbtiShareGuard){
+    window.__mbtiShareGuard=true;
+    // Capture phase: runs before the old app's React click handlers.
+    document.addEventListener("click",function(e){
+      if(location.pathname.indexOf("/result/")!==0) return;
+      var b=e.target && e.target.closest ? e.target.closest("button") : null;
+      if(!b) return;
+      var title=b.getAttribute("title")||"";
+      var label=(b.textContent||"").trim();
+      var kind=null;
+      if(title==="Share on X (Twitter)") kind="x";
+      else if(title==="Share on Facebook") kind="fb";
+      else if(title==="Share on TikTok") kind="tiktok";
+      else if(label==="Copy Link"||label==="Copied!") kind="copy";
+      if(!kind) return;
+      e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+      var s=shareInfo();
+      if(kind==="x"){
+        window.open("https://twitter.com/intent/tweet?text="+encodeURIComponent(s.text),"_blank");
+      } else if(kind==="fb"){
+        window.open("https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(s.url),"_blank");
+      } else if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(s.url);
+        if(kind==="tiktok") alert("Link copied! Open TikTok and share your city match.");
+        else toast("Link copied!");
+      }
+    },true);
+  }
+  function patchShareLinks(){
+    // Defense in depth: rewrite any share anchors (the app uses buttons,
+    // but a future build might not) to the same guarded text/url.
+    if(location.pathname.indexOf("/result/")!==0) return;
+    var anchors=document.querySelectorAll("a[href*='intent/tweet'],a[href*='facebook.com/sharer']");
+    if(!anchors.length) return;
+    var s=shareInfo();
+    anchors.forEach(function(a){
+      var href=a.getAttribute("href")||"";
+      var next=href.indexOf("intent/tweet")>-1
+        ? "https://twitter.com/intent/tweet?text="+encodeURIComponent(s.text)
+        : "https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(s.url);
+      if(href!==next) a.setAttribute("href",next);
+    });
+  }
   function downloadShareCard(){
     var type=(location.pathname.split("/")[2]||"").toUpperCase();
     var city=freeCityName();
@@ -354,7 +433,7 @@ const PATCH = `<script>
         .catch(function(){ msg.textContent="Could not save right now. Please try again."; });
     });
   }
-  function patch(){ patchCopy(); patchResult(); patchLogo(); patchPricingCompare(); patchResultPanel(); }
+  function patch(){ patchCopy(); patchResult(); patchLogo(); patchPricingCompare(); patchResultPanel(); patchShareLinks(); }
   patch();
   new MutationObserver(patch).observe(document.documentElement,{childList:true,subtree:true});
   setInterval(patch,1500);
