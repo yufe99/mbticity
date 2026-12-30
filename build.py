@@ -376,14 +376,54 @@ page("/mbti-characters/","MBTI Characters — Fictional Archetypes for All 16 Ty
  + "".join(f'<div class="card"><span class="badge" style="color:{t[3]};border-color:{t[3]}">{t[2]}</span><h3><a href="/mbti-characters/{t[0].lower()}/">{t[0]} characters</a></h3><p class="small">{", ".join(t[12])}</p></div>' for t in TYPES)+"</div>",
  hero=("Characters","Every Story Needs <em>All Sixteen</em>","The archetypes each type plays in anime, film and fiction \u2014 from mastermind strategists to born show-stoppers."))
 for t in TYPES:
-    page(f"/mbti-characters/{t[0].lower()}/",f"{t[0]} Characters — {t[1]} Archetypes in Anime & Fiction",
-     f"{t[0]} characters and archetypes: {', '.join(t[12])}. Why {t[0]}s play these roles and how to spot one.",
-     f"""<p class="lede"><b>{t[1]}</b> \u2014 {t[4]}</p>
+    if t[0] == "ENTP":
+        page(f"/mbti-characters/entp/","ENTP Characters — Anime & Fiction Examples",
+         "ENTP characters, entp anime characters, fictional entp characters and entp fictional characters explained with named examples, type differences, growth arcs and an editable test example.",
+         """<p class="lede"><b>ENTP characters</b> are quick-witted idea generators who challenge assumptions, keep options open and become more compelling when they learn to turn freedom into commitment. Start with the answer: if you want to see whether you share this pattern, <a href="/mbti-test/">做免费 MBTI 测试并对照自己的性格类型</a>; the guide below explains how fictional characters express the same preferences.</p>
+<p class="small">A short hint: look for curiosity, debate and possibility-seeking—not just a clever joke.</p>
+<div class="card" style="max-width:760px;margin:24px 0">
+  <h3>可编辑的测试示例：Lena 的选择</h3>
+  <p>在现有 60 题 MBTI 测试中，Lena 可以先记录这些输入，再在每道题下方从“strongly disagree”到“strongly agree”选择最贴近直觉的选项：</p>
+  <ol>
+    <li><b>输入：</b>“You usually start conversations with strangers easily.” <b>选择：</b>Agree（+1）。</li>
+    <li><b>输入：</b>“You prefer inventing a new way over following instructions.” <b>选择：</b>Strongly agree（+2）。</li>
+    <li><b>输入：</b>“You are more interested in future possibilities than present facts.” <b>选择：</b>Strongly agree（+2）。</li>
+    <li><b>输入：</b>“You prefer possibilities and options over a fixed plan.” <b>选择：</b>Agree（+1）。</li>
+    <li><b>输入：</b>“You decide with your heart first, then justify with logic.” <b>选择：</b>Disagree（-1）。</li>
+    <li><b>输入：</b>“A messy desk makes it hard for you to think.” <b>选择：</b>Strongly disagree（-2）。</li>
+  </ol>
+  <p><b>Checked output：</b>按测试的七级选项计分后，Lena 的 E、N、F、J 四个维度分别得到正分、较强正分、负分和负分，因此结果为 <b>ENTP</b>。这是按维度而非单题判断：选 Agree 还是 Strongly agree 只改变该维度强度，不会单独决定类型。</p>
+  <p>这些选项体现了 ENTP 的四个偏好：外部互动带来能量（N/S 题除外，E 是能量来源）；抽象可能性比机械步骤更有吸引力；用逻辑而非先凭情感作决定；开放选项比固定计划更自在。不要把示例中的六道题当成完整测试——实际测试必须回答全部 60 题，且每题只能选一个等级。若结果接近 50%，应同时阅读相邻类型的完整指南，因为测试允许 E/I、N/S、T/F、J/P 在中间地带浮动。</p>
+</div>
+<p><a class="btn" href="/mbti-test/">做免费 MBTI 测试并对照自己的性格类型</a> <a class="btn2" href="/mbti/entp/">ENTP 完整指南</a> <a class="btn2" href="/mbti-characters/">所有角色类型</a></p>
+<h2>知名 ENTP 角色：动漫与影视里的例子</h2>
+<p>ENTP characters通常在故事里负责提问、试错和把旧秩序搅动起来。轻小说与动画中的 L（L from Death Note）用挑衅、伪装和临场推演挑战权威；瑞克·桑塔菲（Rick Sanchez，来自 Rick and Morty）把科学假设变成一次次疯狂试验；阿瑟·柯克（Arthur Kirk，来自 Star Trek）以质疑命令和提出替代方案推动局面；《Howl 的移动城堡》里的苏菲（H Howl）看似柔弱，却会在新环境中迅速学习并寻找行动空间；间谍漫画《约定的梦幻岛》里的杰伊（Jailbird/ Jay）也会用夸张点子撬开看似不可能的出口。影视作品中，《憨豆先生》的 Rowan Atkinson 饰演的 Mr. Bean 常把普通人忽略的细节变成一连串临场计划；《怪诞行为主义》中的 Saul Goodman 擅长在规则边缘谈判，而《白宫医生》(House) 的诊断思路也符合 ENTP 式的“质疑常规答案”。</p>
+<p>这些 entp anime characters 往往不是“最聪明的人”，而是敢于让不同答案同时存在的人。例如 L 与瑞克都会制造麻烦，但他们通过辩论拆开隐藏规则；苏菲则在学习魔法与社会规则时保留了自己的判断。现实主义影视里的 entp fictional characters 也可能是团队中的方案提供者：他们不急着宣布唯一真理，而是不断提出“如果反过来呢？”</p>
+<h2>怎么认出一个角色是 ENTP（不只靠聪明）</h2>
+<p>判断 fictional entp characters，第一步是看能量而不是智力。ENTP 通常主动发起对话、在群体中讨论思路，解释时更愿意边说边试，而不是等所有答案都想清楚才开口。第二步看信息偏好：他关心“如果改变规则会怎样”，会从符号、故事或隐含结构寻找规律。第三步看决策方式：遇到冲突时，他会先问“哪个逻辑更成立”，即使这会暂时伤害气氛。第四步看生活结构：计划是工具，不是必须遵守的承诺；新机会、旧方案或临时变化都可能让他兴奋。</p>
+<p>但一个角色不必每项都像 ENTP。L 早期擅长挑衅，却也有强烈的控制欲和脱离群体的倾向；瑞克看似开放，实际上会逃避承诺；Mr. Bean 足智多谋，却往往不主动解释自己的心。因此更可靠的方法是把角色在不同压力下的选择放在一起看：他是否持续提出替代方案？他是否愿意为新观点争取注意力？当旧方案失败时，他能否重新定义问题？</p>
+<p>也要排除几种误判。ENTJ 可能同样外向、聪明、善辩，但他更倾向于建立秩序并推动决定；INTP 可能提出奇思妙想，却通常偏好安静、抽象和内部推理。ENFP 也会不断探索可能性，但更受个人价值和人际意义驱动；ESTP 更重视眼前的行动结果。反过来，安静的角色也可能是 ENTP：像《瑞克与莫蒂》里的 Morty 或《约定的梦幻岛》里的 Anne，在熟悉朋友面前会逐渐表现出大胆试探和快速学习。</p>
+<h2>ENTP 和 ENTJ、INTP 角色的区别</h2>
+<p>ENTP 与 ENTJ 最容易被混淆，因为两者都可能机智、外向并擅长说服。ENTJ 的核心是组织目标、分配资源并推动承诺；他通常问“谁负责、何时完成”，像《复仇者联盟》里的托尼·斯塔克负责解决技术问题并建立团队方向。ENTP 更像《怪诞行为主义》的 Saul Goodman：先制造选项、试探漏洞，再让别人参与选择。ENTP 的灵活性是“保留多条路”，ENTJ 的效率是“选一条路并把它组织起来”。前者怕过早封死可能性，后者怕团队失去方向。</p>
+<p>ENTP 与 INTP 的差别更多出现在行动方式。INTP 像《瑞克与莫蒂》的 Rick，解释系统、验证理论，脑内可以运行很长的推理链；ENTP 则像《约定的梦幻岛》的 Jack 或《憨豆先生》的 Mr. Bean，需要把想法放进现场、与别人碰撞并立即试验。ENTP 的灵感常在对话中爆发，INTP 的灵感常在独处时成形。ENTP 倾向通过口头辩论筛选想法，INTP 倾向通过逻辑一致性检验想法。两者都是 NT 型，但一个偏外显互动，一个偏内显分析。</p>
+<p>用一句话区分：ENTJ 是把可能性变成命令，INTP 是把可能性变成理论，ENTP 是把可能性变成下一场实验。</p>
+<h2>ENTP 角色常见的成长弧线</h2>
+<p>ENTP fictional characters 的典型成长不是“变得不再聪明”，而是学会让聪明接受约束。第一阶段是兴奋期：角色不断换方向、挑战规则，把混乱当成自由，像 L 或 Jack 那样迅速打开局面。第二阶段是代价期：新点子带来关系损耗、承诺失败或现实后果；瑞克的逃逸式幽默、Mr. Bean 的沉默计划，都暴露了聪明并不自动等于可靠。第三阶段是整合期：角色找到值得长期投入的方向，同时保留开放性——L 从单纯戏弄权威转向承担保护身份的责任，Sophia from《破产姐妹》(Sofia) 学会把创业冲动放进真实的时间表，Jaime Lannister（Jaime）则从逃避责任转向承担其后果。</p>
+<p>常见的变化是从“新点子本身”转向“选择哪一个点子并完成它”。角色学会先询问合作者、接受反馈、按时交付，并承认别人不必共享自己的所有兴趣。健康的成长不是把好奇心关掉，而是给好奇心一个容器：固定一个创作方向、一个承诺或一段稳定关系，允许自己在其中探索。对 fictional entp characters 来说，最有说服力的结局通常不是赢得所有辩论，而是理解了某个重要的人为什么不能随时跟上自己的速度。</p>
+<h2>常见问题：某个角色是不是 ENTP</h2>
+<p><b>问：L 从《死亡笔记》是 ENTP 吗？</b>答：她很符合 ENTP 的 E/N/T 与开放性：主动接触、善于表演、喜欢规则漏洞、以辩论和策略推进行动；但她的控制欲、优越感和对规则的玩弄也带来阴影。可说是有明确 ENTP 功能的角色，而不是现实中唯一标准的“ENTP 模板”。<br><br><b>问：瑞克是不是 ENTP？</b>答：瑞克更接近 INTP：他的核心乐趣是解释宇宙机制、设计实验和在体系中找漏洞，互动虽多却常是工具。相比之下，《瑞克与莫蒂》的 Morty 更偏 ENTP：他会在恐惧中主动开口、临时学习技能并用大胆想法改变局面。<br><br><b>问：只凭“很会聊天”能判断吗？</b>答：不能。要同时看能量方向、抽象关注、决策依据和开放程度；只凭幽默、金句或聪明台词，会把 ENFP、ENTJ 甚至 ESTP 都误判。若你想用同样的四维方法核对自己，请完成 <a href="/mbti-test/">免费 MBTI 测试</a>，并把它当作自我探索工具，而不是给角色或自己贴永久标签。</p>
+<p>最后记住，ENTP 的核心不是永远反对，也不是永远正确，而是敢于让问题保持开放：<i>“我还没决定，但我想看看还有什么可能。”</i> 这样的 entp characters 才是故事中的火花；真正成熟的 ENTP，则是火花之后仍愿意留下、倾听并完成。</p>
+""",
+         hero=(t[2]+" \u00b7 Characters",f"{t[0]} <em>Characters</em>","从 L、瑞克到苏菲与 Mr. Bean：看懂 ENTP 角色如何提问、试错并学会承诺。"))
+    else:
+        page(f"/mbti-characters/{t[0].lower()}/",f"{t[0]} Characters — {t[1]} Archetypes in Anime & Fiction",
+         f"{t[0]} characters and archetypes: {', '.join(t[12])}. Why {t[0]}s play these roles and how to spot one.",
+         f"""<p class="lede"><b>{t[1]}</b> \u2014 {t[4]}</p>
 <h2>The {t[0]} archetypes</h2><ul>{''.join(f'<li><b>{c}</b></li>' for c in t[12])}</ul>
 <p>Storytellers reach for {t[0]} when a character must embody: {', '.join(t[6][:3]).lower()}. Their growth arc usually mirrors the real {t[0]} edge — {t[7]}</p>
 <p>Spot a {t[0]} by their quote energy: <i>“{t[13]}”</i></p>
 <p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/{t[0].lower()}/">{t[0]} full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>""",
-     hero=(t[2]+" \u00b7 Characters",f"{t[0]} <em>Characters</em>",", ".join(t[12])+" \u2014 the roles storytellers hand to "+t[0]+"s."))
+         hero=(t[2]+" \u00b7 Characters",f"{t[0]} <em>Characters</em>",", ".join(t[12])+" \u2014 the roles storytellers hand to "+t[0]+"s."))
 
 # ---------- INFO PAGES ----------
 page("/mbti-letters-meaning/","MBTI Letters Meaning — What E, I, N, S, T, F, J, P Stand For",
