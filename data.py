@@ -167,3 +167,61 @@ GROUPS = {
  "Sentinels": ("#3a7bd5","Reliable organizers who keep communities running."),
  "Explorers": ("#e08a2e","Spontaneous doers who live fully in the moment."),
 }
+
+MBTI_COLORS_GUIDE = {
+    "slug": "/guides/mbti-colors/",
+    "title": "MBTI Colors — Color Personality Guide for All 16 Types",
+    "description": "Explore MBTI colors for all 16 personality types. Learn what each color symbolizes, how the 16-type color map works, and how to use colors for self-discovery.",
+    "h1": "MBTI Colors: A Color Map for Self-Discovery",
+    "eyebrow": "MBTI Colors Guide",
+    "subtitle": "See how violet, green, blue and amber create a memorable color language for all 16 personality types.",
+    "intro": "MBTI colors are an unofficial visual way to group the 16 personality types by temperament: violet for Analysts, green for Diplomats, blue for Sentinels and amber for Explorers. Each type also has its own signature shade. These colors can make type differences easier to recognize, but they do not define what a person can do, how successful they can be or who they should become.",
+    "sections": [
+        {
+            "heading": "What do MBTI colors mean?",
+            "body": "The four-family color map turns the MBTI-style type system into a quick visual shorthand. Violet marks analytical, idea-focused types; green marks empathetic, meaning-focused types; blue marks dependable, structure-focused types; and amber marks spontaneous, action-focused types. Within each family, a distinct shade helps identify a specific type. Use the colors as a memory aid and conversation starter rather than as a personality verdict."
+        },
+        {
+            "heading": "The 16-type MBTI color map",
+            "body": "Every type has one signature color in this guide. Read the color with the type name, not in isolation, because people and preferences vary. The full list below makes the mapping easy to check at a glance.",
+            "is_type_map": True
+        },
+        {
+            "heading": "How colors can support self-exploration",
+            "body": "Colors offer three useful prompts. First, a family color can help you notice the environment that gives you energy: ideas and strategy, people and meaning, structure and stability, or action and freedom. Second, contrasting colors can make blind spots visible; a green Diplomat may benefit from the planning discipline shown in blue, while an amber Explorer may appreciate the long-term focus suggested by violet. Third, a signature color gives you a visual label for notes, a journal or a shared profile. The goal is greater self-awareness, not a box that becomes harder to leave."
+        },
+        {
+            "heading": "Limits of the color system",
+            "body": "Color symbolism is subjective and culturally variable, and people can use the same color in different ways. A color chart cannot measure personality, diagnose a condition, predict relationship compatibility or determine job performance. Type results can also shift with context and life experience. Treat this guide as entertainment and a starting point for reflection, not as official MBTI theory, an official assessment or an objective measure of character."
+        },
+        {
+            "heading": "How to use this guide",
+            "body": "Start with the free MBTI-style test if you do not yet know your type, then compare the result with the color map. Read the detailed guide for your type and consider the <a href=\"/compatibility/\">compatibility chart</a> if you want to explore how preferences interact. Finish with the <a href=\"/mbti-types/\">all 16 types overview</a> to see each type in the context of the four families. Keep the question open: the color is a prompt for self-discovery, not a final answer."
+        }
+    ],
+    "type_color_map": {
+        "INTJ": {"color": "#5b5bd6", "name": "Indigo Violet", "family": "Analysts", "meaning": "Strategic focus and independent thinking"},
+        "INTP": {"color": "#7c6bd9", "name": "Lavender Indigo", "family": "Analysts", "meaning": "Curiosity and original thought"},
+        "ENTJ": {"color": "#4a4ae0", "name": "Royal Violet", "family": "Analysts", "meaning": "Decisive direction and ambitious action"},
+        "ENTP": {"color": "#8a5cf6", "name": "Electric Purple", "family": "Analysts", "meaning": "Bold ideas and rapid debate"},
+        "INFJ": {"color": "#2e9e7b", "name": "Deep Emerald", "family": "Diplomats", "meaning": "Insight, empathy and quiet purpose"},
+        "INFP": {"color": "#3cb371", "name": "Green", "family": "Diplomats", "meaning": "Imagination and values-led expression"},
+        "ENFJ": {"color": "#1f9d8a", "name": "Teal Green", "family": "Diplomats", "meaning": "Connection and generous guidance"},
+        "ENFP": {"color": "#22b573", "name": "Bright Grass", "family": "Diplomats", "meaning": "Enthusiasm and creative possibility"},
+        "ISTJ": {"color": "#3a7bd5", "name": "Steady Blue", "family": "Sentinels", "meaning": "Reliability and practical discipline"},
+        "ISFJ": {"color": "#4a90d9", "name": "Sky Blue", "family": "Sentinels", "meaning": "Care, memory and quiet support"},
+        "ESTJ": {"color": "#2f6fd0", "name": "Deep Blue", "family": "Sentinels", "meaning": "Organization and direct leadership"},
+        "ESFJ": {"color": "#5b9bd5", "name": "Soft Blue", "family": "Sentinels", "meaning": "Hospitality and community harmony"},
+        "ISTP": {"color": "#e08a2e", "name": "Burnt Amber", "family": "Explorers", "meaning": "Practical skill and calm problem-solving"},
+        "ISFP": {"color": "#e8a13a", "name": "Golden Amber", "family": "Explorers", "meaning": "Aesthetic sensitivity and authentic expression"},
+        "ESTP": {"color": "#d97706", "name": "Copper Amber", "family": "Explorers", "meaning": "Action, confidence and quick response"},
+        "ESFP": {"color": "#f59e0b", "name": "Sunshine Amber", "family": "Explorers", "meaning": "Joy, presence and spontaneous warmth"}
+    },
+    "internal_links": [
+        {"label": "Explore MBTI colors", "url": "/mbti-colors/"},
+        {"label": "Browse all 16 MBTI types", "url": "/mbti-types/"},
+        {"label": "Check type compatibility", "url": "/compatibility/"},
+        {"label": "Take the free MBTI-style test", "url": "/mbti-test/"}
+    ],
+    "disclaimer": "MBTI® is a trademark of its owners. This independent guide is for entertainment and self-exploration only; it is not affiliated with, endorsed by or based on the official MBTI assessment."
+}
