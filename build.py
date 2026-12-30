@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import os, itertools, html, json
-from data import TYPES, GROUPS
+from data import TYPES, GROUPS, MBTI_COLORS_GUIDE
 import citypages
 ROOT=os.path.join(os.path.dirname(__file__),"site")
 BASE="https://mbticity.com"
@@ -94,7 +94,7 @@ footer a{margin:0 10px;color:#c9d2e8}
 @media(max-width:640px){.pagehero{padding:72px 18px 64px}.pagehero::before{transform:scale(1.34)}main{padding:40px 18px 72px}.nav{gap:16px;padding:14px 18px}.nav .logo{font-size:34px}}
 """
 
-def page(path,title,desc,body,extra="",hero=None):
+def page(path,title,desc,body,extra="",hero=None,last_modified="2026-12-29"):
     urls.append(path)
     d=os.path.join(ROOT,path.strip("/"))
     os.makedirs(d,exist_ok=True)
@@ -109,6 +109,7 @@ def page(path,title,desc,body,extra="",hero=None):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
+<meta name="last-modified" content="{last_modified}">
 <meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canon}">
 <meta property="og:image" content="https://mbticity.com/assets/city.jpg"><meta property="og:image:alt" content="MBTI City — find the US city that fits your personality type">
@@ -304,8 +305,10 @@ page("/mbti-test/","MBTI Test Free — 60 Questions, Instant Result & Share Post
 page("/mbti-types/","MBTI Types — All 16 Personality Types Explained",
  "Explore all 16 MBTI types: nicknames, strengths, love, friendship, careers and soul cities for INTJ, INFP, ENFP, ISTJ and every type in between.",
  f"<p class='lede'>Four letters, sixteen ways of being human. Find your type \u2014 or take the <a href='/mbti-test/'>free test</a> first.</p>"
- + "".join(f"<h2>{g}</h2><p>{GROUPS[g][1]}</p><div class='grid'>"+ "".join(f'<div class="card"><h3><a href="/mbti/{t[0].lower()}/">{t[0]} — {t[1]}</a></h3><p class="small">{t[4]}</p></div>' for t in TYPES if t[2]==g)+"</div>" for g in GROUPS),
- hero=("The 16 Types","Sixteen Ways of <em>Being Human</em>","Analysts, Diplomats, Sentinels and Explorers \u2014 nicknames, strengths, love, careers and soul cities for every type."))
+ + "".join(f"<h2>{g}</h2><p>{GROUPS[g][1]}</p><div class='grid'>"+ "".join(f'<div class="card"><h3><a href="/mbti/{t[0].lower()}/">{t[0]} — {t[1]}</a></h3><p class="small">{t[4]}</p></div>' for t in TYPES if t[2]==g)+"</div>" for g in GROUPS)
+ + "<p class='small'>Looking for a visual summary? Read the <a href='/guides/mbti-colors/'>MBTI colors guide</a> to see the color map for all 16 types.</p>",
+ hero=("The 16 Types","Sixteen Ways of <em>Being Human</em>","Analysts, Diplomats, Sentinels and Explorers \u2014 nicknames, strengths, love, careers and soul cities for every type."),
+ last_modified="2026-12-29")
 
 # ---------- TYPE PAGES ----------
 for t in TYPES:
@@ -344,8 +347,9 @@ page("/compatibility/","MBTI Compatibility Chart — All 16×16 Match Scores",
 <select id="cb">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
 <button class="btn" type="submit">See match</button></form>
 <p class="small">Don't know your type? <a href="/mbti-test/">Take the free test</a> first.</p>{chart}
-<h2>How to read the chart</h2><p>Scores weigh shared worldview (N/S), thinking\u2013feeling balance, energy balance (E/I) and lifestyle sync (J/P). A lower score is not a verdict \u2014 it marks where two types must translate for each other. The best pairs communicate; the chart just shows where the work is.</p>""",
- hero=("Compatibility","Every Pair, <em>One Score</em>","The full 16\u00d716 MBTI compatibility chart \u2014 love, friendship and work guides for all 136 combinations."))
+<h2>How to read the chart</h2><p>Scores weigh shared worldview (N/S), thinking\u2013feeling balance, energy balance (E/I) and lifestyle sync (J/P). A lower score is not a verdict \u2014 it marks where two types must translate for each other. The best pairs communicate; the chart just shows where the work is.</p><p class='small'>Want a visual introduction first? See the <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the color map, then compare your type in the <a href='/mbti-types/'>16 types overview</a>.</p>""",
+ hero=("Compatibility","Every Pair, <em>One Score</em>","The full 16\u00d716 MBTI compatibility chart \u2014 love, friendship and work guides for all 136 combinations."),
+ last_modified="2026-12-29")
 
 for a,b in itertools.combinations_with_replacement(CODES,2):
     for x,y in [(a,b)] if a==b else [(a,b),(b,a)]:
@@ -411,8 +415,9 @@ page("/mbti-colors/","MBTI Colors — What Color Is Each Personality Type?",
  "MBTI colors for all 16 types: Analysts violet, Diplomats green, Sentinels blue, Explorers amber — plus each type's signature shade.",
  "<p class='lede'>Each family has a color language: Analysts violet for strategy, Diplomats green for growth and empathy, Sentinels blue for trust and order, Explorers amber for energy and action.</p><div class='grid'>"
  +"".join(f'<div class="card" style="background:{t[3]};color:#fff"><h3><a href="/mbti/{t[0].lower()}/" style="color:#fff">{t[0]} — {t[1]}</a></h3><p>{t[3]} · {t[2]}</p></div>' for t in TYPES)
- +"</div><p><a class='btn' href='/mbti-test/'>Find your type and color</a></p>",
- hero=("MBTI Colors","What Color Is <em>Your Type?</em>","Violet Analysts, green Diplomats, blue Sentinels, amber Explorers \u2014 plus each type\u2019s signature shade."))
+ +"</div><p><a class='btn' href='/mbti-test/'>Find your type and color</a></p><p class='small'>Read the complete <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the meaning behind each family and type color, then explore <a href='/mbti-types/'>all 16 types</a> or the <a href='/compatibility/'>compatibility chart</a>.</p>",
+ hero=("MBTI Colors","What Color Is <em>Your Type?</em>","Violet Analysts, green Diplomats, blue Sentinels, amber Explorers \u2014 plus each type\u2019s signature shade."),
+ last_modified="2026-12-29")
 page("/mbti-wheel/","MBTI Wheel — The 16 Types in a Circle",
  "The MBTI wheel explained: how the 16 types arrange by temperament and preference, and how to read opposite and neighboring types.",
  f"""<p class="lede">The wheel arranges the 16 types so neighbors share three letters and opposites share none — your opposite type is your growth mirror (INTJ ↔ ESFP, INFP ↔ ESTJ, and so on).</p>
@@ -420,6 +425,21 @@ page("/mbti-wheel/","MBTI Wheel — The 16 Types in a Circle",
 <p>Read the wheel by families: Analysts (NT) think in systems, Diplomats (NF) in meaning, Sentinels (SJ) in duty, Explorers (SP) in action.</p>
 <p><a class="btn" href="/mbti-test/">Take the free test</a> <a class="btn2" href="/compatibility/">Compatibility chart</a></p>""",
  hero=("MBTI Wheel","Sixteen Types, <em>One Circle</em>","Neighbors share three letters; opposites share none \u2014 your opposite is your growth mirror."))
+
+# ---------- MBTI COLORS GUIDE ----------
+colors=MBTI_COLORS_GUIDE
+colors_sections=[]
+for section in colors["sections"]:
+    if section.get("is_type_map"):
+        cards="".join(f'<div class="card" style="border-top:6px solid {info["color"]}"><h3>{code}</h3><p><b style="color:{info["color"]}">{info["name"]}</b> · {info["family"]}</p><p class="small">{info["meaning"]}</p></div>' for code,info in colors["type_color_map"].items())
+        colors_sections.append(f'<h2>{section["heading"]}</h2><p>{section["body"]}</p><div class="grid">{cards}</div>')
+    else:
+        colors_sections.append(f'<h2>{section["heading"]}</h2><p>{section["body"]}</p>')
+colors_links=" ".join(f'<a class="btn2" href="{link["url"]}">{link["label"]}</a>' for link in colors["internal_links"])
+colors_body=f'''<p class="lede">{colors["intro"]}</p>{''.join(colors_sections)}<p>{colors_links}</p><p class="small">{colors["disclaimer"]}</p>'''
+page(colors["slug"],colors["title"],colors["description"],colors_body,
+ hero=(colors["eyebrow"],colors["h1"],colors["subtitle"]),
+ last_modified="2026-12-29")
 
 # ---------- NEW LOW-KD PAGES (2026-12-26) ----------
 # /mbti-compatibility-chart/ hub (mbti compatibility chart 2900/mo KD13)
