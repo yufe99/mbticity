@@ -45,7 +45,12 @@ const PATCH = `<script>
     ["We do not send marketing email. We send only transactional messages",
      "We send marketing email only if you explicitly opt in via our email form (city-match tips); you can unsubscribe anytime by replying. We also send transactional messages"],
     ["your top three matched US cities in full",
-     "your #1 and #2 matched US cities in full (your #3 city is free)"]
+     "your #1 and #2 matched US cities in full (your #3 city is free)"],
+    ["28-question", "60-question"],
+    ["28 Questions", "60 Questions"],
+    ["28 quick questions", "60 quick questions"],
+    ["28 questions", "60 questions"],
+    ["Your 28 quiz answers", "Your 60 quiz answers"]
   ];
   function setText(el, txt){ if(el && el.textContent !== txt) el.textContent = txt; }
   function patchCopy(){
@@ -95,7 +100,7 @@ const PATCH = `<script>
       var c=m.getAttribute("content")||"";
       if(c.indexOf("#1")>-1 && /free/i.test(c)){
         var nc = location.pathname.indexOf("/quiz")===0
-          ? "Answer 28 quick questions and see your #3 matched US city free. Unlock your #1 and #2 cities in the full report. No account, no card."
+          ? "Answer 60 quick questions and see your #3 matched US city free. Unlock your #1 and #2 cities in the full report. No account, no card."
           : "One-time $9.99 (USD). Your #3 matched city is free; unlock your #1 and #2 cities in full plus the relocation plan. Taxes are calculated at checkout.";
         if(c!==nc) m.setAttribute("content",nc);
       }
@@ -179,7 +184,7 @@ const PATCH = `<script>
     if(location.pathname.indexOf("/pricing")!==0) return;
     if(document.getElementById("mbti-compare")) return;
     var rows=[
-      ["City match quiz (28 questions)","Free","Included"],
+      ["City match quiz (60 questions)","Free","Included"],
       ["Your #3 matched city + overview","Free","Included"],
       ["Your #1 and #2 cities in full","Locked","Unlocked"],
       ["Neighborhood picks per city","\u2014","Included"],
@@ -222,11 +227,13 @@ const PATCH_ROUTES = ["/city/", "/pricing", "/quiz", "/blog", "/terms", "/method
 // free, #1/#2 unlocked by the $9.99 one-time report.
 const PRERENDER = {
   "/pricing": {
+    lastModified: "2026-12-29",
     title: "Pricing — #3 City Free, Unlock #1 and #2 for $9.99 | MBTI City",
     desc: "Your #3 matched city is free. The Urban Soul Match report ($9.99 one-time, no subscription) unlocks your #1 and #2 cities in full, neighborhood picks and the relocation plan.",
     body: `<header><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <span>Pricing</span></nav>
 <h1>MBTI City Match Pricing</h1>
-<p>Take the <a href="/quiz">city match quiz</a> free and see your <strong>#3 matched US city and its overview at no charge</strong> — no account, no card.</p></header>
+<p>Take the <a href="/quiz">city match quiz</a> free and see your <strong>#3 matched US city and its overview at no charge</strong> — no account, no card.</p>
+<p>Not sure of your type yet? The <a href="/mbti-test/">free 60-question MBTI-style test</a> takes about five minutes and needs no sign-up.</p></header>
 <main><section><h2>Relocation Report — $9.99 one-time</h2>
 <p>One payment, no subscription. The report unlocks your <strong>#1 and #2 matched cities in full</strong> (your #3 city is the free preview), plus neighborhood picks for each city and a step-by-step relocation plan. Taxes are calculated at checkout.</p>
 <ul><li>Your #1 and #2 cities in full — no blur, no teaser</li>
@@ -235,7 +242,7 @@ const PRERENDER = {
 <li>Checkout opens from your results page after the free quiz</li></ul>
 <h2>Free vs Full Report</h2>
 <table><tr><th>What you get</th><th>Free</th><th>Report $9.99</th></tr>
-<tr><td>City match quiz (28 questions)</td><td>Free</td><td>Included</td></tr>
+<tr><td>City match quiz (60 questions)</td><td>Free</td><td>Included</td></tr>
 <tr><td>Your #3 matched city + overview</td><td>Free</td><td>Included</td></tr>
 <tr><td>Your #1 and #2 cities in full</td><td>Locked</td><td>Unlocked</td></tr>
 <tr><td>Neighborhood picks per city</td><td>—</td><td>Included</td></tr>
@@ -246,13 +253,14 @@ const PRERENDER = {
 </section></main>`,
   },
   "/quiz": {
+    lastModified: "2026-12-29",
     title: "MBTI City Match Quiz — See Your #3 City Free | MBTI City",
-    desc: "Answer 28 quick questions and see your #3 matched US city free. Unlock your #1 and #2 cities in the full report. No account, no card.",
+    desc: "Answer 60 quick questions and see your #3 matched US city free. Unlock your #1 and #2 cities in the full report. No account, no card.",
     body: `<header><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <span>City Match Quiz</span></nav>
 <h1>Which US City Fits Your Personality?</h1>
-<p>Answer 28 quick questions about how you live, work and recharge. We match your answers against 50 US cities across four psychological dimensions and show your <strong>#3 matched city free</strong>, with its overview. No account and no card needed.</p></header>
+<p>Answer 60 quick questions about how you live, work and recharge. We match your answers against 50 US cities across four psychological dimensions and show your <strong>#3 matched city free</strong>, with its overview. No account and no card needed.</p></header>
 <main><section><h2>How it works</h2>
-<ol><li>Answer the 28 questions honestly — there are no right answers.</li>
+<ol><li>Answer the 60 questions honestly — there are no right answers.</li>
 <li>See your #3 matched city and why it fits you, free.</li>
 <li>Optionally unlock your #1 and #2 cities in full, neighborhood picks and the relocation plan in the <a href="/pricing">$9.99 one-time report</a>.</li></ol>
 <p>Not sure of your type yet? Take the free <a href="/mbti-test/">60-question MBTI-style test</a> first, or browse <a href="/mbti-types/">all 16 types</a> and the <a href="/mbti-compatibility-chart/">compatibility chart</a>.</p>
@@ -272,13 +280,14 @@ const PRERENDER = {
 <li><a href="/methodology">Our matching methodology</a></li></ul></section></main>`,
   },
   "/methodology": {
+    lastModified: "2026-12-29",
     title: "Methodology — How MBTI City Matching Works | MBTI City",
     desc: "How Urban Soul Match scores 50 US cities across four psychological dimensions and matches them to your personality answers.",
     body: `<header><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <span>Methodology</span></nav>
 <h1>How Our City Matching Works</h1>
 <p>Urban Soul Match indexes 50 major US metropolitan areas across four psychological dimensions — pace and stimulation, social openness, structure and order, and openness to new experience — building on publicly available city data.</p></header>
 <main><section><h2>From answers to matches</h2>
-<p>Your 28 quiz answers place you on the same four dimensions. We then rank cities by how closely their profile fits yours, so your top matches are places whose daily rhythm, social scene and work culture suit your personality rather than fight it. Your #3 city is shown free; the <a href="/pricing">$9.99 report</a> unlocks #1 and #2 in full with neighborhood picks and a relocation plan.</p>
+<p>Your 60 quiz answers place you on the same four dimensions. We then rank cities by how closely their profile fits yours, so your top matches are places whose daily rhythm, social scene and work culture suit your personality rather than fight it. Your #3 city is shown free; the <a href="/pricing">$9.99 report</a> unlocks #1 and #2 in full with neighborhood picks and a relocation plan.</p>
 <p>MBTI is used here as a descriptive lens for preferences, not a clinical diagnosis. Treat your matches as a shortlist to research and visit, not a verdict. Start with the <a href="/quiz">free quiz</a>.</p>
 </section></main>`,
   },
@@ -319,6 +328,11 @@ function applyPrerender(htmlText, pathname) {
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escAttr(page.title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escAttr(page.desc)}$2`)
     .replace(/(<meta name="twitter:url" content=")[^"]*(")/, `$1https://mbticity.com${key}$2`);
+  if (page.lastModified) {
+    htmlText = htmlText
+      .replace(/<meta name="last-modified"[^>]*>\s*/i, "")
+      .replace(/<\/head>/i, `<meta name="last-modified" content="${page.lastModified}"></head>`);
+  }
   const root = `<div id="root">${page.body}<footer><nav><a href="/quiz">City Match Quiz</a> · <a href="/pricing">Pricing</a> · <a href="/blog">Blog</a> · <a href="/methodology">Methodology</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></nav><p>&copy; 2026 Urban Soul Match. MBTI® is a registered trademark of its respective owner; this is an independent product, not affiliated with or endorsed by that owner.</p></footer></div>`;
   // Swap only the known homepage fallback block; if the shell changes shape,
   // leave the origin HTML untouched rather than risk breaking the app.
