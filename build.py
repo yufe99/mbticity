@@ -347,7 +347,8 @@ page("/compatibility/","MBTI Compatibility Chart — All 16×16 Match Scores",
 <select id="cb">{''.join(f'<option value="{c.lower()}">{c}</option>' for c in CODES)}</select>
 <button class="btn" type="submit">See match</button></form>
 <p class="small">Don't know your type? <a href="/mbti-test/">Take the free test</a> first.</p>{chart}
-<h2>How to read the chart</h2><p>Scores weigh shared worldview (N/S), thinking\u2013feeling balance, energy balance (E/I) and lifestyle sync (J/P). A lower score is not a verdict \u2014 it marks where two types must translate for each other. The best pairs communicate; the chart just shows where the work is.</p><p class='small'>Want a visual introduction first? See the <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the color map, then compare your type in the <a href='/mbti-types/'>16 types overview</a>.</p>""",
+<h2>How to read the chart</h2><p>Scores weigh shared worldview (N/S), thinking\u2013feeling balance, energy balance (E/I) and lifestyle sync (J/P). A lower score is not a verdict \u2014 it marks where two types must translate for each other. The best pairs communicate; the chart just shows where the work is.</p>
+<h2>Read compatibility with MBTI colors</h2><p>The four MBTI families carry four colors: <b style='color:#5b5bd6'>violet Analysts</b>, <b style='color:#1f9d8a'>green Diplomats</b>, <b style='color:#3a7bd5'>blue Sentinels</b> and <b style='color:#e08a2e'>amber Explorers</b>. Two types from the same color family share a temperament, so the rhythm often feels easy; two types from different color families bring complementary strengths and blind spots, and the chart tells you which preference pair to translate. Use the color map as a quick shorthand before you read the numbers, then open the <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the full 16-type breakdown and the <a href='/mbti-types/'>all 16 types overview</a> for deeper detail.</p><p class='small'>Want a visual introduction first? See the <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the color map, then compare your type in the <a href='/mbti-types/'>16 types overview</a>.</p>""",
  hero=("Compatibility","Every Pair, <em>One Score</em>","The full 16\u00d716 MBTI compatibility chart \u2014 love, friendship and work guides for all 136 combinations."),
  last_modified="2026-12-29")
 
@@ -358,11 +359,16 @@ for a,b in itertools.combinations_with_replacement(CODES,2):
         balance = "Your thinking–feeling balance is complementary: one brings logic, the other brings heart, and decisions get both." if x[2]!=y[2] else "You decide the same way, which feels effortless — just watch that neither of you plays the missing role when it matters."
         energy = "Energy-wise you balance: one recharges with people, the other in quiet, so social life needs a rhythm you both agree on." if x[0]!=y[0] else "Your social batteries match, making plans and downtime easy to sync."
         life = "Your lifestyles sync — similar needs for structure and spontaneity keep daily friction low." if x[3]==y[3] else "One plans, one improvises. This is your classic friction point — and also where you teach each other the most."
+        color_note = (f"{x} belongs to the <b style='color:{A[3]}'>{A[2]}</b> family, {y} to the <b style='color:{B[3]}'>{B[2]}</b> family. "
+                      + ("Same family color means a shared temperament — you likely want similar pacing, similar conversations and similar weekends, so the rhythm often feels easy even before you read the numbers."
+                         if A[2]==B[2] else
+                         "Different family colors mean different temperaments — that contrast is both your strength and your friction. The color map helps you see which preference pair needs translation, while the chart above shows exactly where the work is."))
         body=f"""
 <div class="card" style="text-align:center"><div class="score" style="color:{A[3]}">{s}%</div><p><b>{verdict(s)}</b></p>
 <div class="bar"><i style="width:{s}%"></i></div></div>
 <h2>Why {x} and {y} click</h2><p>{shared}</p><p>{balance}</p>
 <h2>Where {x} + {y} friction shows up</h2><p>{energy}</p><p>{life}</p>
+<h2>Read {x} + {y} with colors</h2><p>{color_note}</p><p>See the <a href='/guides/mbti-colors/'>MBTI colors guide</a> for the full 16-type color map, then read the <a href='/mbti/{x.lower()}/'>{x} guide</a> and <a href='/mbti/{y.lower()}/'>{y} guide</a> for deeper detail on each type.</p>
 <h2>{x} + {y} in love</h2><p>{A[8]}</p><p>{B[8]}</p>
 <h2>{x} + {y} as friends</h2><p>{A[9]}</p><p>{B[9]}</p>
 <h2>{x} + {y} at work</h2><p>{x} strengths: {', '.join(A[6][:2]).lower()}. {y} strengths: {', '.join(B[6][:2]).lower()}. Together you cover strategy and execution when roles are explicit.</p>
