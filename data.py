@@ -167,3 +167,78 @@ GROUPS = {
  "Sentinels": ("#3a7bd5","Reliable organizers who keep communities running."),
  "Explorers": ("#e08a2e","Spontaneous doers who live fully in the moment."),
 }
+
+# ---------- Extended character-page copy (2026-12-31) ----------
+# build.py renders one short archetype template for all 16 character pages.
+# The long-form ISTP sections below live here next to the type data and are
+# appended to the generated /mbti-characters/istp/ page (just before its
+# existing call-to-action links) when the build finishes, so the page
+# template, metadata, H1, hero and internal links stay exactly as they are.
+import atexit, os
+
+CHARACTER_EXTRA = {
+"istp": """<h2>ISTP characters in fiction: named examples</h2>
+<p>Typings of fictional characters are interpretations, not canon — no studio publishes an official MBTI sheet for its cast. These are the names readers most often land on when they search for ISTP characters, and each one shows a different face of the type.</p>
+<ul>
+<li><b>James Bond</b> (the Bond films and novels) — cool under fire, reads a room in seconds, improvises with whatever is on the table. The template for the ISTP action lead: competence first, talk second.</li>
+<li><b>Jason Bourne</b> (the Bourne series) — defined by what he can do with his hands and how fast he reads a threat. His arc is about reclaiming an identity, not about winning an argument.</li>
+<li><b>Arya Stark</b> (Game of Thrones) — learns by doing, survives by noticing, and trusts her own skill over anyone's plan for her.</li>
+<li><b>John Wick</b> (the John Wick films) — minimal dialogue, maximum precision. The films even show his craft: he builds, prepares and fixes, then acts.</li>
+<li><b>Indiana Jones</b> (the Indiana Jones films) — the professor who is really a field improviser, happier inside the problem than in the lecture hall.</li>
+<li><b>Spike Spiegel</b> (Cowboy Bebop) — detached, observant, allergic to fuss, and quietly the most capable person in every room he drifts into.</li>
+</ul>
+<p>What unites them is not silence. It is a preference for handling life directly: tools, bodies, machines, terrain, the problem right in front of them.</p>
+<h2>How to tell a character is ISTP (it is not just the quiet)</h2>
+<p>Writers often shorthand ISTP as "the quiet one with a weapon," which flattens the type. Silence is only the surface. Look for what sits underneath it:</p>
+<ul>
+<li><b>They solve with their hands.</b> When a scene needs a fix, the ISTP character kneels down and does it instead of explaining what should be done.</li>
+<li><b>They get calmer as the stakes rise.</b> Panic is for other people; their voice flattens and their movements get more economical under pressure.</li>
+<li><b>They improvise rather than follow the plan.</b> Rules are a starting point, not a script. If the procedure is slower than the fix, they route around it.</li>
+<li><b>They show care through action.</b> An ISTP character rarely says "I was worried." They show up, fix the thing, stand between you and the danger, then change the subject.</li>
+</ul>
+<p>Two false positives. A character who is quiet because they are shy or socially anxious is not automatically ISTP — shyness is fear of judgment, introversion is about energy. And a character who is quiet because they are setting a long trap usually reads as INTJ, not ISTP.</p>
+<p>A quick test: give the character a spare hour and a broken machine. An ISTP opens the machine. An INTJ opens the blueprint. An INTP opens a theory about machines.</p>
+<h2>ISTP vs ISTJ characters</h2>
+<p>Both are practical, both are quiet, both get things done — so they are constantly confused. The difference is what they trust. An <a href="/mbti-characters/istj/">ISTJ character</a> trusts the proven method: the checklist, the regulation, the way it has always been done correctly. An ISTP character trusts the evidence of their own hands and will break the procedure if the procedure is slower than the fix.</p>
+<p>Watch how they handle a rule. The ISTJ enforces it and feels responsible for the standard; the ISTP asks whether it works. Neither is the villain — the ISTJ keeps the institution standing, the ISTP keeps it from becoming a museum.</p>
+<h2>ISTP vs INTP characters</h2>
+<p>These two share the same cool, detached surface and the same habit of vanishing into a rabbit hole, so the tell has to be sharper. An <a href="/mbti-characters/intp/">INTP character</a> chases the model: why the thing works, what principle explains it, what else it implies. The ISTP chases the result: does it work, can I make it work better, what happens when I push it.</p>
+<p>Put both in a workshop. The INTP builds three prototypes and a theory and finishes none of them; the ISTP builds one, tests it until it breaks, fixes the break and hands you something that runs. INTP curiosity aims at understanding, ISTP curiosity at mastery of the physical world.</p>
+<h2>Common ISTP growth arcs</h2>
+<p>ISTP characters are defined by competence and independence, so their arcs circle the same three tensions.</p>
+<ul>
+<li><b>From lone wolf to teammate.</b> The character who refuses help learns that letting people in does not slow them down. Watch for the moment they hand someone else the tool.</li>
+<li><b>From action to words.</b> The character who never explains themselves discovers the cost of silence — the ally who felt shut out — and finally says the uncomfortable sentence out loud.</li>
+<li><b>From detachment to commitment.</b> The character who can walk away from anything chooses to stay for a person, a crew or a cause. Staying is the hardest action for an ISTP, which is why it is the climax.</li>
+</ul>
+<h2>ISTP characters FAQ</h2>
+<h3>Who is the most famous ISTP character?</h3>
+<p>James Bond and Jason Bourne come up most often, along with Arya Stark and John Wick. None of these typings are official; they are widely shared readings of how the characters behave.</p>
+<h3>Are ISTP characters always silent?</h3>
+<p>No. Many talk easily about a machine, a sport or a problem they care about. What they skip is small talk about feelings and process, not speech itself.</p>
+<h3>Why are so many ISTP characters action heroes?</h3>
+<p>Because crisis calm, improvisation and physical skill are exactly what an action plot rewards — and because a character who feels deeply and shows almost nothing is a gift to a writer.</p>
+<h3>Is Batman an ISTP?</h3>
+<p>He is often typed ISTP for his hands-on detective work and gadget craft, and often INTJ for his long-range planning. Ask which version you are watching: the tactician reading the room, or the strategist three moves ahead.</p>
+<h3>How do I know if a character I am writing is ISTP?</h3>
+<p>Give them a problem with a physical component and watch what they do first. If they reach for a tool before a plan, and get calmer as the pressure rises, you are probably writing an ISTP.</p>
+<p>Want to see whether you share their wiring? <a href="/mbti-test/">Take the free 60-question test</a>, then read the <a href="/mbti/istp/">full ISTP type guide</a> or browse <a href="/mbti-characters/">all sixteen character pages</a>.</p>
+""",
+}
+
+def _append_character_extra():
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site", "mbti-characters")
+    for slug, extra in CHARACTER_EXTRA.items():
+        path = os.path.join(base, slug, "index.html")
+        try:
+            with open(path, encoding="utf-8") as f:
+                doc = f.read()
+        except OSError:
+            continue
+        marker = '<p><a class="btn" href="/mbti-test/">Which type are you?</a>'
+        if marker not in doc or extra.strip() in doc:
+            continue
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(doc.replace(marker, extra + marker, 1))
+
+atexit.register(_append_character_extra)
