@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import os, itertools, html, json
-from data import TYPES, GROUPS
+from data import TYPES, GROUPS, CHARACTER_EXTRA
 import citypages
 ROOT=os.path.join(os.path.dirname(__file__),"site")
 BASE="https://mbticity.com"
@@ -382,7 +382,7 @@ for t in TYPES:
 <h2>The {t[0]} archetypes</h2><ul>{''.join(f'<li><b>{c}</b></li>' for c in t[12])}</ul>
 <p>Storytellers reach for {t[0]} when a character must embody: {', '.join(t[6][:3]).lower()}. Their growth arc usually mirrors the real {t[0]} edge — {t[7]}</p>
 <p>Spot a {t[0]} by their quote energy: <i>“{t[13]}”</i></p>
-<p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/{t[0].lower()}/">{t[0]} full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>""",
+""" + CHARACTER_EXTRA.get(t[0].lower(),"") + """<p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/{t[0].lower()}/">{t[0]} full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>""",
      hero=(t[2]+" \u00b7 Characters",f"{t[0]} <em>Characters</em>",", ".join(t[12])+" \u2014 the roles storytellers hand to "+t[0]+"s."))
 
 # ---------- INFO PAGES ----------
