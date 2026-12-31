@@ -171,9 +171,10 @@ GROUPS = {
 # ---------- Extended character-page copy (2026-12-31) ----------
 # build.py renders one short archetype template for all 16 character pages.
 # The long-form ISTP sections below live here next to the type data and are
-# appended to the generated /mbti-characters/istp/ page (just before its
-# existing call-to-action links) when the build finishes, so the page
-# template, metadata, H1, hero and internal links stay exactly as they are.
+# rendered by that template just before the page's existing call-to-action
+# links, so metadata, H1, hero and internal links stay exactly as they are.
+# _append_character_extra() is only a safety net for an already generated
+# site/ tree that was not rebuilt: it never raises and never duplicates.
 import atexit, os
 
 CHARACTER_EXTRA = {
@@ -238,7 +239,10 @@ def _append_character_extra():
         marker = '<p><a class="btn" href="/mbti-test/">Which type are you?</a>'
         if marker not in doc or extra.strip() in doc:
             continue
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(doc.replace(marker, extra + marker, 1))
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                f.write(doc.replace(marker, extra + marker, 1))
+        except OSError:
+            continue
 
 atexit.register(_append_character_extra)
