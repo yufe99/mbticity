@@ -167,3 +167,82 @@ GROUPS = {
  "Sentinels": ("#3a7bd5","Reliable organizers who keep communities running."),
  "Explorers": ("#e08a2e","Spontaneous doers who live fully in the moment."),
 }
+
+# Expanded character-page content. The existing TYPES/build.py path and approved
+# SEO baseline remain unchanged; build.py can render these sections directly.
+CHARACTER_CONTENT = {
+ "ENTJ": {
+  "type": "ENTJ",
+  "slug": "/mbti-characters/entj/",
+  "sections": [
+   {
+    "id": "named-examples",
+    "heading": "Named ENTJ characters in film and anime",
+    "paragraphs": [
+     "ENTJ characters are not simply the loudest person in the room; they are the one who turns a room into a plan. In film and anime, the type appears as commanders, reformers, founders and empire builders. The examples below are commonly typed as ENTJ by fans and typology communities — useful illustrations, not official labels."
+    ],
+    "examples": [
+     {"name": "Erwin Smith", "source": "Attack on Titan", "why": "He treats every battle as a strategic problem, accepts heavy costs for a long-term goal and inspires soldiers by making the mission feel bigger than fear."},
+     {"name": "Satsuki Kiryuin", "source": "Kill la Kill", "why": "She builds an army, sets the rules and challenges anyone in her way, then reveals a deeper plan to reshape her world."},
+     {"name": "Light Yagami", "source": "Death Note", "why": "He starts as a high-achieving student who decides to redesign society, then runs a secret operation with cold efficiency and escalating control."},
+     {"name": "Miranda Priestly", "source": "The Devil Wears Prada", "why": "She runs a magazine like a command center: decisive, exacting and always three moves ahead of the people around her."},
+     {"name": "Daenerys Targaryen", "source": "Game of Thrones", "why": "She turns exile into a campaign, builds coalitions and governs with a strong sense of destiny, though her certainty becomes her tragic flaw."},
+     {"name": "Harvey Specter", "source": "Suits", "why": "A closer who wins through confidence, strategy and reading people, then delegates details to a team he trusts."},
+     {"name": "Gordon Gekko", "source": "Wall Street", "why": "The classic boardroom shark: charismatic, ruthless and convinced that winning the game is the only real morality."},
+     {"name": "Kuvira", "source": "The Legend of Korra", "why": "An organizer who unifies a fractured region through discipline and infrastructure, showing how ENTJ drive can tip into authoritarian control."}
+    ]
+   },
+   {
+    "id": "recognition",
+    "heading": "How to recognize an ENTJ character beyond assertiveness",
+    "paragraphs": [
+     "Assertiveness is the surface signal. The deeper clue is how a character organizes information and people. ENTJs lead with Extraverted Thinking (Te), supported by Introverted Intuition (Ni), Extraverted Sensing (Se) and Introverted Feeling (Fi). That stack produces a recognizable pattern: they set a direction, build a system, delegate and measure results.",
+     "They turn decisions into action quickly. An ENTJ character does not just complain about a broken system; they redesign it, assign roles and set a deadline. Even when they pause to plan, the plan exists to be executed.",
+     "They think in systems and hierarchies. They ask who owns what, what the goal is and how progress will be measured. They are comfortable with authority — their own and others' — and they expect competence in return.",
+     "They confront problems directly. An ENTJ is more likely to name the issue in the meeting than to hint at it afterward. That directness can read as harsh, but it usually comes from a belief that clarity saves everyone time.",
+     "They show loyalty through investment. An ENTJ character protects their people by giving them responsibility, resources and honest feedback. Their care looks like training, promoting and defending, not soft reassurance.",
+     "Their emotional blind spot shows in the details. They may miss a quiet colleague's burnout, dismiss a feeling as inefficient or push a relationship past its limit before noticing. Growth scenes often hinge on this gap.",
+     "They are not always loud. Some ENTJ characters are calm, polished and softly spoken; their authority comes from certainty and follow-through, not volume. The type is defined by strategic command, not by shouting."
+    ]
+   },
+   {
+    "id": "entp-intj-differences",
+    "heading": "ENTJ vs ENTP and INTJ characters",
+    "paragraphs": [
+     "ENTJ and ENTP characters both enjoy debate, strategy and big ideas, but they use those tools differently. ENTPs lead with Extraverted Intuition (Ne): they generate possibilities, test rules and keep options open. ENTJs lead with Extraverted Thinking (Te): they close options, assign roles and push toward a result. An ENTP character is the one who pitches ten plans; an ENTJ is the one who picks one, builds a team and sets a deadline. ENTPs often resist authority and routine, while ENTJs create authority and structure. In a story, an ENTP may be the trickster mentor, chaotic founder or provocateur; an ENTJ is the commander, CEO or reformer who makes the idea real.",
+     "ENTJ and INTJ characters share Intuition and Thinking, but the order flips. INTJs lead with Introverted Intuition (Ni) then Extraverted Thinking (Te): they build a private long-range vision and act when the plan is ready. ENTJs lead with Te then Ni: they organize the external world first and refine the vision through action. INTJ characters are usually quieter, more independent and more comfortable behind the scenes; they resist being managed and prefer autonomy. ENTJ characters are more visibly directive, delegate more and often enjoy leading people. An INTJ may be the hidden strategist; an ENTJ is the visible architect. Both can seem cold under pressure, but ENTJs seek control of the environment while INTJs seek control of the idea."
+    ]
+   },
+   {
+    "id": "growth-arcs",
+    "heading": "Common ENTJ growth arcs",
+    "paragraphs": [
+     "ENTJ growth arcs usually follow a pattern: the character learns that command is not the same as control. Early in the story, the ENTJ is effective but costly — they optimize people, dismiss feelings and treat vulnerability as inefficiency. The arc begins when a decision fails, a subordinate resists or a relationship breaks."
+    ],
+    "arcs": [
+     {"name": "The commander to coalition builder", "description": "The ENTJ learns that winning alone is fragile. They start listening to dissent, sharing credit and building alliances instead of issuing orders. The payoff is a team that can act without being watched."},
+     {"name": "The tyrant to steward", "description": "The character discovers that their drive can harm the people they meant to protect. They keep the ambition but add ethics, limits and accountability, turning power into responsibility."},
+     {"name": "The workaholic to whole person", "description": "The ENTJ confronts the cost of treating rest, love and play as distractions. They rebuild a life where relationships are not projects and feelings are not bugs in the system."},
+     {"name": "The conqueror to mentor", "description": "The ENTJ shifts from proving their own superiority to developing other people. They measure success by what their team can do without them, not by how much they control."},
+     {"name": "The certainty to curiosity", "description": "The ENTJ's confidence softens into strategic humility. They still decide, but they ask better questions and let evidence change their mind."}
+    ],
+    "closing": "Across these arcs, the lesson is not to stop being an ENTJ. It is to add the missing pieces: emotional literacy, patience and the willingness to be influenced."
+   },
+   {
+    "id": "faq",
+    "heading": "Frequently asked questions about ENTJ characters",
+    "faq": [
+     {"question": "Are these ENTJ characters official?", "answer": "No. MBTI-style typing is interpretive, and fans disagree about almost every character. Use the examples as starting points for spotting patterns, not as fixed canon."},
+     {"question": "Why are so many ENTJ characters villains?", "answer": "ENTJ traits are easy to dramatize as control, ambition and ruthlessness. A well-written ENTJ hero has the same drive but uses it to build, protect and mentor. The difference is usually ethics and empathy, not personality."},
+     {"question": "What is the difference between an ENTJ and a Type A personality?", "answer": "Type A describes pace and competitiveness; ENTJ describes how someone prefers to think, organize and decide. An ENTJ can be calm and methodical, while a Type A person may be any type."},
+     {"question": "Do ENTJ characters always have to be leaders?", "answer": "No. They lead when a situation lacks direction, but they can also be strategists, founders, consultants or organizers behind the scenes. Leadership is a role; ENTJ is a preference."},
+     {"question": "How can I tell an ENTJ from an ESTJ?", "answer": "Both are decisive and organized. ESTJs lead with Sensing and rely more on proven methods, rules and tradition. ENTJs lead with Intuition and focus more on long-term vision, innovation and restructuring."},
+     {"question": "Where can I take the free MBTI test?", "answer": "Take the free 60-question test at /mbti-test/ to find your type, then read the ENTJ full guide and the ENTJ characters page. The city match quiz also shows your #3 city free; the full report is $9.99 one-time."}
+    ]
+   }
+  ],
+  "free_test_link": {"label": "Take the free MBTI test", "href": "/mbti-test/"},
+  "preserved_links": ["/mbti-test/", "/mbti/entj/", "/mbti-characters/", "/quiz", "/pricing"],
+  "pricing_note": "$9.99 one-time · #3 city free"
+ }
+}
