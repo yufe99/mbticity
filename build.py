@@ -1,6 +1,10 @@
 #!/usr/bin/env python3
 import os, itertools, html, json
 from data import TYPES, GROUPS
+try:
+    from data import CHARACTER_CONTENT
+except ImportError:
+    CHARACTER_CONTENT = {}
 import citypages
 ROOT=os.path.join(os.path.dirname(__file__),"site")
 BASE="https://mbticity.com"
@@ -375,15 +379,43 @@ page("/mbti-characters/","MBTI Characters — Fictional Archetypes for All 16 Ty
  "<p class='lede'>Every story needs all sixteen. Find the archetypes your type plays in anime, film and fiction.</p><div class='grid'>"
  + "".join(f'<div class="card"><span class="badge" style="color:{t[3]};border-color:{t[3]}">{t[2]}</span><h3><a href="/mbti-characters/{t[0].lower()}/">{t[0]} characters</a></h3><p class="small">{", ".join(t[12])}</p></div>' for t in TYPES)+"</div>",
  hero=("Characters","Every Story Needs <em>All Sixteen</em>","The archetypes each type plays in anime, film and fiction \u2014 from mastermind strategists to born show-stoppers."))
+def character_sections_html(cc):
+    out=[]
+    for sec in cc.get("sections", []):
+        out.append(f'<h2 id="{sec.get("id","")}">{sec["heading"]}</h2>')
+        for p in sec.get("paragraphs", []):
+            out.append(f"<p>{p}</p>")
+        if sec.get("examples"):
+            out.append("<ul>")
+            for ex in sec["examples"]:
+                out.append(f'<li><b>{ex["name"]}</b> <span class="small">({ex["source"]})</span> \u2014 {ex["why"]}</li>')
+            out.append("</ul>")
+        if sec.get("arcs"):
+            out.append("<ul>")
+            for arc in sec["arcs"]:
+                out.append(f'<li><b>{arc["name"]}</b> \u2014 {arc["description"]}</li>')
+            out.append("</ul>")
+        if sec.get("closing"):
+            out.append(f'<p>{sec["closing"]}</p>')
+        if sec.get("faq"):
+            for item in sec["faq"]:
+                out.append(f'<h3>{item["question"]}</h3><p>{item["answer"]}</p>')
+    if cc.get("pricing_note"):
+        out.append(f'<p class="small">Pricing: {cc["pricing_note"]} \u2014 see <a href="/pricing">pricing</a> or take the <a href="/quiz">city match quiz</a>.</p>')
+    return "".join(out)
+
 for t in TYPES:
-    page(f"/mbti-characters/{t[0].lower()}/",f"{t[0]} Characters — {t[1]} Archetypes in Anime & Fiction",
-     f"{t[0]} characters and archetypes: {', '.join(t[12])}. Why {t[0]}s play these roles and how to spot one.",
-     f"""<p class="lede"><b>{t[1]}</b> \u2014 {t[4]}</p>
-<h2>The {t[0]} archetypes</h2><ul>{''.join(f'<li><b>{c}</b></li>' for c in t[12])}</ul>
-<p>Storytellers reach for {t[0]} when a character must embody: {', '.join(t[6][:3]).lower()}. Their growth arc usually mirrors the real {t[0]} edge — {t[7]}</p>
-<p>Spot a {t[0]} by their quote energy: <i>“{t[13]}”</i></p>
-<p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/{t[0].lower()}/">{t[0]} full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>""",
-     hero=(t[2]+" \u00b7 Characters",f"{t[0]} <em>Characters</em>",", ".join(t[12])+" \u2014 the roles storytellers hand to "+t[0]+"s."))
+    code=t[0]
+    base_body=f"""<p class="lede"><b>{t[1]}</b> \u2014 {t[4]}</p>
+<h2>The {code} archetypes</h2><ul>{''.join(f'<li><b>{c}</b></li>' for c in t[12])}</ul>
+<p>Storytellers reach for {code} when a character must embody: {', '.join(t[6][:3]).lower()}. Their growth arc usually mirrors the real {code} edge — {t[7]}</p>
+<p>Spot a {code} by their quote energy: <i>“{t[13]}”</i></p>"""
+    cta=f"""<p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/{code.lower()}/">{code} full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>"""
+    cc=CHARACTER_CONTENT.get(code)
+    body=base_body+(character_sections_html(cc) if cc else "")+cta
+    page(f"/mbti-characters/{code.lower()}/",f"{code} Characters — {t[1]} Archetypes in Anime & Fiction",
+     f"{code} characters and archetypes: {', '.join(t[12])}. Why {code}s play these roles and how to spot one.",body,
+     hero=(t[2]+" \u00b7 Characters",f"{code} <em>Characters</em>",", ".join(t[12])+" \u2014 the roles storytellers hand to "+code+"s."))
 
 # ---------- INFO PAGES ----------
 page("/mbti-letters-meaning/","MBTI Letters Meaning — What E, I, N, S, T, F, J, P Stand For",
