@@ -200,7 +200,7 @@ const PATCH = `<script>
       "<th style='padding:10px 14px;text-align:left;border-bottom:2px solid rgba(202,253,0,.4)'>What you get</th>"+
       "<th style='padding:10px 14px;border-bottom:2px solid rgba(202,253,0,.4)'>Free</th>"+
       "<th style='padding:10px 14px;border-bottom:2px solid rgba(202,253,0,.4);color:#cafd00'>Report $9.99</th></tr>"+trs+"</table>"+
-      "<p style='margin:18px 0 0'><a href='/quiz' style='display:inline-block;background:#cafd00;color:#1c2a00;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none'>Take the free quiz</a></p>";
+      "<p style='margin:18px 0 0'><a href='/quiz/' style='display:inline-block;background:#cafd00;color:#1c2a00;font-weight:800;padding:14px 28px;border-radius:999px;text-decoration:none'>Take the free quiz</a></p>";
     insertPanel(el);
   }
   function patch(){ patchCopy(); patchLogo(); patchPricingCompare(); }
@@ -226,7 +226,7 @@ const PRERENDER = {
     desc: "Your #3 matched city is free. The Urban Soul Match report ($9.99 one-time, no subscription) unlocks your #1 and #2 cities in full, neighborhood picks and the relocation plan.",
     body: `<header><nav aria-label="Breadcrumb"><a href="/">Home</a> &gt; <span>Pricing</span></nav>
 <h1>MBTI City Match Pricing</h1>
-<p>Take the <a href="/quiz">city match quiz</a> free and see your <strong>#3 matched US city and its overview at no charge</strong> — no account, no card.</p></header>
+<p>Take the <a href="/quiz/">city match quiz</a> free and see your <strong>#3 matched US city and its overview at no charge</strong> — no account, no card.</p></header>
 <main><section><h2>Relocation Report — $9.99 one-time</h2>
 <p>One payment, no subscription. The report unlocks your <strong>#1 and #2 matched cities in full</strong> (your #3 city is the free preview), plus neighborhood picks for each city and a step-by-step relocation plan. Taxes are calculated at checkout.</p>
 <ul><li>Your #1 and #2 cities in full — no blur, no teaser</li>
@@ -242,7 +242,7 @@ const PRERENDER = {
 <tr><td>Step-by-step relocation plan</td><td>—</td><td>Included</td></tr>
 <tr><td>Subscription / auto-renewal</td><td>None</td><td>None — one-time</td></tr>
 <tr><td>Price</td><td>$0</td><td>$9.99 one-time</td></tr></table>
-<p><a href="/quiz">Start the free quiz</a> · <a href="/methodology">How the matching works</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></p>
+<p><a href="/quiz/">Start the free quiz</a> · <a href="/methodology/">How the matching works</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></p>
 </section></main>`,
   },
   "/quiz": {
@@ -254,7 +254,7 @@ const PRERENDER = {
 <main><section><h2>How it works</h2>
 <ol><li>Answer the 28 questions honestly — there are no right answers.</li>
 <li>See your #3 matched city and why it fits you, free.</li>
-<li>Optionally unlock your #1 and #2 cities in full, neighborhood picks and the relocation plan in the <a href="/pricing">$9.99 one-time report</a>.</li></ol>
+<li>Optionally unlock your #1 and #2 cities in full, neighborhood picks and the relocation plan in the <a href="/pricing/">$9.99 one-time report</a>.</li></ol>
 <p>Not sure of your type yet? Take the free <a href="/mbti-test/">60-question MBTI-style test</a> first, or browse <a href="/mbti-types/">all 16 types</a> and the <a href="/mbti-compatibility-chart/">compatibility chart</a>.</p>
 </section></main>`,
   },
@@ -268,8 +268,8 @@ const PRERENDER = {
 <li><a href="/mbti-types/">All 16 MBTI types explained</a></li>
 <li><a href="/mbti-compatibility-chart/">MBTI compatibility chart</a></li>
 <li><a href="/mbti-characters/">MBTI characters</a></li>
-<li><a href="/quiz">City match quiz — see your #3 city free</a></li>
-<li><a href="/methodology">Our matching methodology</a></li></ul></section></main>`,
+<li><a href="/quiz/">City match quiz — see your #3 city free</a></li>
+<li><a href="/methodology/">Our matching methodology</a></li></ul></section></main>`,
   },
   "/methodology": {
     title: "Methodology — How MBTI City Matching Works | MBTI City",
@@ -278,8 +278,8 @@ const PRERENDER = {
 <h1>How Our City Matching Works</h1>
 <p>Urban Soul Match indexes 50 major US metropolitan areas across four psychological dimensions — pace and stimulation, social openness, structure and order, and openness to new experience — building on publicly available city data.</p></header>
 <main><section><h2>From answers to matches</h2>
-<p>Your 28 quiz answers place you on the same four dimensions. We then rank cities by how closely their profile fits yours, so your top matches are places whose daily rhythm, social scene and work culture suit your personality rather than fight it. Your #3 city is shown free; the <a href="/pricing">$9.99 report</a> unlocks #1 and #2 in full with neighborhood picks and a relocation plan.</p>
-<p>MBTI is used here as a descriptive lens for preferences, not a clinical diagnosis. Treat your matches as a shortlist to research and visit, not a verdict. Start with the <a href="/quiz">free quiz</a>.</p>
+<p>Your 28 quiz answers place you on the same four dimensions. We then rank cities by how closely their profile fits yours, so your top matches are places whose daily rhythm, social scene and work culture suit your personality rather than fight it. Your #3 city is shown free; the <a href="/pricing/">$9.99 report</a> unlocks #1 and #2 in full with neighborhood picks and a relocation plan.</p>
+<p>MBTI is used here as a descriptive lens for preferences, not a clinical diagnosis. Treat your matches as a shortlist to research and visit, not a verdict. Start with the <a href="/quiz/">free quiz</a>.</p>
 </section></main>`,
   },
   "/terms": {
@@ -289,7 +289,7 @@ const PRERENDER = {
 <h1>Terms of Service</h1>
 <p>MBTI City (Urban Soul Match) provides a personality-based city matching quiz and relocation report for entertainment and self-reflection. It is not professional relocation, legal, financial or psychological advice.</p></header>
 <main><section><h2>The service</h2>
-<p>The quiz and your #3 matched city preview are free. The full report is a <strong>$9.99 one-time purchase</strong> (USD, taxes calculated at checkout) that unlocks your #1 and #2 cities in full, neighborhood picks and the relocation plan. There is no subscription and no auto-renewal. See <a href="/pricing">pricing</a> and our <a href="/privacy">privacy policy</a>.</p>
+<p>The quiz and your #3 matched city preview are free. The full report is a <strong>$9.99 one-time purchase</strong> (USD, taxes calculated at checkout) that unlocks your #1 and #2 cities in full, neighborhood picks and the relocation plan. There is no subscription and no auto-renewal. See <a href="/pricing/">pricing</a> and our <a href="/privacy/">privacy policy</a>.</p>
 <p>MBTI® is a registered trademark of its respective owner. Urban Soul Match is an independent product, not affiliated with or endorsed by that owner.</p>
 </section></main>`,
   },
@@ -301,7 +301,7 @@ const PRERENDER = {
 <p>This page summarises how MBTI City (Urban Soul Match) handles your data. The full policy text loads with the app; key points are below.</p></header>
 <main><section><h2>What we collect</h2>
 <p>Your quiz answers are used to compute your city matches. If you buy the $9.99 report, payment is processed by our payment provider; we do not store your card details. We use analytics (Google Analytics and Microsoft Clarity) to understand aggregate usage. We do not sell personal data. If you explicitly opt in via our email form, we store your email address to send city-match tips; you can unsubscribe anytime by replying to any email.</p>
-<p>Questions about your data: see the contact details in the full policy, and our <a href="/terms">terms of service</a>.</p>
+<p>Questions about your data: see the contact details in the full policy, and our <a href="/terms/">terms of service</a>.</p>
 </section></main>`,
   },
 };
@@ -318,8 +318,8 @@ function applyPrerender(htmlText, pathname) {
     .replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${escAttr(page.desc)}$2`)
     .replace(/(<meta name="twitter:title" content=")[^"]*(")/, `$1${escAttr(page.title)}$2`)
     .replace(/(<meta name="twitter:description" content=")[^"]*(")/, `$1${escAttr(page.desc)}$2`)
-    .replace(/(<meta name="twitter:url" content=")[^"]*(")/, `$1https://mbticity.com${key}$2`);
-  const root = `<div id="root">${page.body}<footer><nav><a href="/quiz">City Match Quiz</a> · <a href="/pricing">Pricing</a> · <a href="/blog">Blog</a> · <a href="/methodology">Methodology</a> · <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a></nav><p>&copy; 2026 Urban Soul Match. MBTI® is a registered trademark of its respective owner; this is an independent product, not affiliated with or endorsed by that owner.</p></footer></div>`;
+    .replace(/(<meta name="twitter:url" content=")[^"]*(")/, `$1https://mbticity.com${key === "/" ? key : key + "/"}$2`);
+  const root = `<div id="root">${page.body}<footer><nav><a href="/quiz/">City Match Quiz</a> · <a href="/pricing/">Pricing</a> · <a href="/blog/">Blog</a> · <a href="/methodology/">Methodology</a> · <a href="/terms/">Terms</a> · <a href="/privacy/">Privacy</a></nav><p>&copy; 2026 Urban Soul Match. MBTI® is a registered trademark of its respective owner; this is an independent product, not affiliated with or endorsed by that owner.</p></footer></div>`;
   // Swap only the known homepage fallback block; if the shell changes shape,
   // leave the origin HTML untouched rather than risk breaking the app.
   if (/<div id="root">[\s\S]*?<\/footer>\s*<\/div>/.test(htmlText)) {
@@ -494,7 +494,7 @@ input[type=email]{padding:13px 18px;border-radius:999px;border:1px solid rgba(25
 footer{text-align:center;color:#8b94ad;font-size:13px;padding:40px 24px}footer a{color:#bcc8e2;margin:0 10px}
 </style></head><body>
 <header><a class="logo" href="/">MBTI<span>City</span></a>
-<nav><a href="/quiz">Quiz</a><a href="/mbti-types/">Types</a><a href="/pricing">Pricing</a></nav></header>
+<nav><a href="/quiz/">Quiz</a><a href="/mbti-types/">Types</a><a href="/pricing/">Pricing</a></nav></header>
 <main>
 <div class="hero"><span class="badge">Analysis Complete: ${type} Profile</span>
 <h1>Your Top<br><b>Matches</b></h1>
@@ -504,6 +504,8 @@ ${notice ? `<div class="notice">${esc(notice)}</div>` : ""}
 <div id="restore-note"></div>
 ${sections}
 ${cta}
+<section class="panel"><h2>Before you pack a bag</h2>
+<p>${esc(shareCity)} fits your wiring — now check it fits your wallet. <a href="https://citycost.app/relocation-cost-calculator">Price the actual move on CityCost</a> (deposits, lease overlap, what your salary needs to be there), and for a second opinion from a completely different angle, <a href="https://realzodiactest.com/zodiac-city-match/">see which city your zodiac sign picks</a>. When type and sign agree, pay attention.</p></section>
 <section class="panel"><h2>Share your match</h2>
 <p>${paid ? `Your top match is ${esc(shareCity)}.` : `Your free #3 matched city is ${esc(shareCity)} — your #1 and #2 cities stay locked.`}</p>
 <div class="share-row">
@@ -517,11 +519,11 @@ ${cta}
 <form id="email-form"><p><input type="email" name="email" required placeholder="you@example.com" autocomplete="email">
 <button class="btn btn-ghost" type="submit">Email me</button></p>
 <label class="small"><input type="checkbox" name="optin" required> Yes, email me city-match tips. I agree to the
-<a href="/privacy">Privacy Policy</a>. We store your email address only to send these emails, and you can unsubscribe anytime by replying to any email.</label>
+<a href="/privacy/">Privacy Policy</a>. We store your email address only to send these emails, and you can unsubscribe anytime by replying to any email.</label>
 <p id="email-msg" aria-live="polite"></p></form>
 </section>
 </main>
-<footer><a href="/quiz">City Match Quiz</a>·<a href="/pricing">Pricing</a>·<a href="/blog">Blog</a>·<a href="/methodology">Methodology</a>·<a href="/terms">Terms</a>·<a href="/privacy">Privacy</a>
+<footer><a href="/quiz/">City Match Quiz</a>·<a href="/pricing/">Pricing</a>·<a href="/blog/">Blog</a>·<a href="/methodology/">Methodology</a>·<a href="/terms/">Terms</a>·<a href="/privacy/">Privacy</a>
 <p>&copy; 2026 Urban Soul Match. MBTI&reg; is a registered trademark of its respective owner; this is an independent product, not affiliated with or endorsed by that owner.</p></footer>
 <script>
 (function(){
@@ -611,7 +613,7 @@ ${cta}
 async function handleResult(request, url) {
   const parts = url.pathname.split("/").filter(Boolean); // ["result", type?, city?]
   const type = (parts[1] || "").toUpperCase();
-  if (!TYPES.includes(type)) return Response.redirect("https://mbticity.com/quiz", 302);
+  if (!TYPES.includes(type)) return Response.redirect("https://mbticity.com/quiz/", 302);
   const top3 = rankTop3(type);
   const freeSlug = top3[2].c[0];
   const paidParam = url.searchParams.get("paid") === "1";
@@ -716,17 +718,43 @@ export default {
       const CLARITY = `<script>if(location.hostname==="mbticity.com"||location.hostname==="www.mbticity.com"){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zk6o22tvy5");}</script>`;
       let htmlText = await origin.text();
       htmlText = htmlText.replace(/<script[^>]*>\s*\(function\(c,l,a,r,i,t,y\)[\s\S]*?zk6o22tvy5"\);\s*<\/script>/, CLARITY);
+      // Semrush 2026-12-30: drop any structured data carrying an invalid
+      // aggregateRating.ratingCount (no real reviews exist, so no rating
+      // schema may ship) and the legacy shell comment that contains a
+      // literal title tag and confuses crawlers.
+      htmlText = htmlText.replace(/<!--[\s\S]*?-->/g, (m) => m.includes("<title>") ? "" : m);
+      htmlText = htmlText.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,
+        (m) => (m.includes("aggregateRating") || m.includes("ratingCount")) ? "" : m);
       htmlText = applyPrerender(htmlText, url.pathname);
       const headers = new Headers(origin.headers);
       headers.delete("content-length"); headers.delete("content-encoding"); headers.delete("etag");
       const page = new Response(htmlText, { status: origin.status, headers });
-      const selfUrl = "https://mbticity.com" + url.pathname;
+      // Canonical/og:url always point at the trailing-slash final URL
+      // (the sitemap form), even when the legacy app was reached via the
+      // no-slash variant — both serve 200, so without this the two forms
+      // self-canonicalise as duplicates (GSC redirect/duplicate noise).
+      const canonPath = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
+      const selfUrl = "https://mbticity.com" + canonPath;
       return new HTMLRewriter()
         .on('link[rel="canonical"]', {
           element(el) { el.setAttribute("href", selfUrl); },
         })
         .on('meta[property="og:url"]', {
           element(el) { el.setAttribute("content", selfUrl); },
+        })
+        .on("a[href]", {
+          // Legacy-app content (blog articles, footer) links to no-slash
+          // forms: /mbti/enfp 307-redirects to /mbti/enfp/ and the old
+          // routes duplicate their slash form. Rewrite internal page
+          // links to the trailing-slash final URL so crawlers are never
+          // fed a redirecting/duplicate URL.
+          element(el) {
+            const href = el.getAttribute("href") || "";
+            if (/^\/(quiz|pricing|blog|methodology|terms|privacy)$/.test(href) ||
+                /^\/(mbti|blog)\/[a-z0-9-]+$/.test(href)) {
+              el.setAttribute("href", href + "/");
+            }
+          },
         })
         .on("body", {
           element(el) {
