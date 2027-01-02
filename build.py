@@ -8,6 +8,126 @@ BY={t[0]:t for t in TYPES}
 CODES=[t[0] for t in TYPES]
 urls=[]
 
+ANALYTICS_TAGS = {"plausible":{"src":"https://plausible.shipsolo.io/js/script.js","domain":"mbticity.com"}}
+ANALYTICS_TAGS_JSON = json.dumps(ANALYTICS_TAGS)
+TAG_LOADER = """
+<script>
+(function(){
+  var analyticsTags = __ANALYTICS_TAGS__;
+  var dnt = (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || window.globalPrivacyControl === true);
+  function allowed(){
+    if (dnt) return false;
+    if (window.__shipsiteAnalyticsConsent === false) return false;
+    try { if (window.localStorage && localStorage.getItem("shipsite_analytics_consent") === "denied") return false; } catch(e){}
+    return true;
+  }
+  function add(src, attrs){
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = src;
+    if (attrs) { for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs,k)) s.setAttribute(k, attrs[k]); } }
+    document.head.appendChild(s);
+  }
+  function load(){
+    if (!allowed()) return;
+    if (analyticsTags.plausible && !window.plausible) {
+      add(analyticsTags.plausible.src || "https://plausible.shipsolo.io/js/script.js", {"data-domain": analyticsTags.plausible.domain || "mbticity.com"});
+    }
+    if (analyticsTags.gtm && !window.google_tag_manager) {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({"gtm.start": new Date().getTime(), event: "gtm.js"});
+      add("https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(analyticsTags.gtm));
+    }
+    if (analyticsTags.cloudflare && !window.__shipsiteCfBeacon) {
+      window.__shipsiteCfBeacon = true;
+      add("https://static.cloudflareinsights.com/beacon.min.js", {"data-cf-beacon": JSON.stringify({token: analyticsTags.cloudflare})});
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", load); else load();
+  window.addEventListener("shipsite:analytics-consent", function(e){ if (e && e.detail === true) load(); });
+})();
+</script>
+"""
+TAG_LOADER = TAG_LOADER.replace("__ANALYTICS_TAGS__", ANALYTICS_TAGS_JSON)
+EVENTS_CLIENT = """
+<script>
+(function(){
+  var analyticsTags = __ANALYTICS_TAGS__;
+  var dnt = (navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true || window.globalPrivacyControl === true);
+  function allowed(){
+    if (dnt) return false;
+    if (window.__shipsiteAnalyticsConsent === false) return false;
+    try { if (window.localStorage && localStorage.getItem("shipsite_analytics_consent") === "denied") return false; } catch(e){}
+    return true;
+  }
+  function isAutomation(){
+    if (navigator.webdriver === true) return true;
+    if (/HeadlessChrome|PhantomJS|Selenium|Puppeteer|Playwright|bot|crawl|spider/i.test(navigator.userAgent || "")) return true;
+    if (window.__shipsiteProbe === true || window.__SHIPSITE_PROBE === true) return true;
+    if (document.documentElement && document.documentElement.hasAttribute("data-shipsite-probe")) return true;
+    var m = document.querySelector('meta[name="shipsite-probe"]');
+    if (m && m.content === "1") return true;
+    if (/(?:^|[?&])(?:x-shipsite-probe|shipsite_probe)=1(?:&|$)/.test(location.search)) return true;
+    return false;
+  }
+  function readBuild(){
+    var b = window.__shipsiteBuild || window.SHIPSITE_BUILD || window.__shipsiteEventVersion || {};
+    var vid = b.site_version_id || (document.querySelector('meta[name="shipsite-site-version-id"]') || {}).content || "";
+    var sha = b.site_commit_sha || b.commit || b.commit_sha || (document.querySelector('meta[name="shipsite-commit-sha"]') || {}).content || "";
+    var out = {};
+    if (vid && /^[A-Za-z0-9._-]{1,80}$/.test(vid)) out.site_version_id = vid;
+    if (sha && /^[0-9a-f]{40}$/.test(sha)) out.site_commit_sha = sha;
+    return out;
+  }
+  function send(name, props){
+    if (!allowed()) return;
+    var body = JSON.stringify({name: name, path: location.pathname, props: props || {}, sid: ""});
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon("/api/_site/events", new Blob([body], {type: "application/json"}));
+        return;
+      }
+    } catch(e){}
+    try {
+      fetch("/api/_site/events", {method: "POST", headers: {"content-type": "application/json"}, body: body, keepalive: true});
+    } catch(e){}
+  }
+  function pageView(){
+    if (!allowed()) return;
+    var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0]) || null;
+    var reloaded = !!(nav && nav.type === "reload");
+    var ref = document.referrer || "";
+    var refHost = "";
+    try { if (ref) refHost = new URL(ref).hostname; } catch(e){}
+    var sameHost = refHost && refHost === location.hostname;
+    var entrance = !reloaded && !sameHost;
+    var props = {};
+    if (entrance) props.entrance = true;
+    if (refHost && !sameHost) props.referrer = refHost;
+    var q = null;
+    try { q = new URLSearchParams(location.search); } catch(e){}
+    if (q) {
+      ["utm_source","utm_medium","utm_campaign","utm_content"].forEach(function(k){
+        var v = q.get(k);
+        if (v) {
+          v = String(v).trim().slice(0, 80);
+          if (/^[A-Za-z0-9][A-Za-z0-9._~-]{0,79}$/.test(v)) props[k] = v;
+        }
+      });
+    }
+    var build = readBuild();
+    for (var k in build) { if (Object.prototype.hasOwnProperty.call(build, k)) props[k] = build[k]; }
+    if (isAutomation()) props.probe = 1;
+    var host = location.hostname;
+    if (host !== "mbticity.com" && host !== "www.mbticity.com") props.preview = 1;
+    send("page_view", props);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pageView); else pageView();
+})();
+</script>
+"""
+EVENTS_CLIENT = EVENTS_CLIENT.replace("__ANALYTICS_TAGS__", ANALYTICS_TAGS_JSON)
+
 CSS="""
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
 :root{--navy:#060e20;--lime:#cafd00;--cream:#eaffae;--paper:#f7f5ef;--ink:#101a30;--mut:#5a637c}
@@ -118,6 +238,7 @@ def page(path,title,desc,body,extra="",hero=None):
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-T558GYCV8H"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());gtag('config','G-T558GYCV8H');</script>
 <script>if(location.hostname==="mbticity.com"||location.hostname==="www.mbticity.com"){{(function(c,l,a,r,i,t,y){{c[a]=c[a]||function(){{(c[a].q=c[a].q||[]).push(arguments)}};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);}})(window,document,"clarity","script","zk6o22tvy5");}}</script>
+{TAG_LOADER}
 </head><body>
 <header><nav class="nav"><a class="logo" href="/">MBTI<span>City</span></a>
 <a href="/mbti-test/">Free Test</a><a href="/mbti-types/">16 Types</a><a href="/compatibility/">Compatibility</a>
@@ -129,7 +250,7 @@ def page(path,title,desc,body,extra="",hero=None):
 <p>Best careers by type: {''.join(f'<a href="/best-careers-for-{c.lower()}/">{c}</a>' for c in CODES)}</p>
 <p><a href="/mbti-meaning/">MBTI meaning</a><a href="/mbti-letters-meaning/">Letters meaning</a><a href="/mbti-chart/">MBTI chart</a><a href="/mbti-colors/">MBTI colors</a><a href="/mbti-wheel/">MBTI wheel</a><a href="/introvert-vs-extrovert-cities/">Introvert vs extrovert cities</a></p>
 <p>From the blog: <a href="/blog/infj-santa-fe-trend/">INFJ Santa Fe</a><a href="/blog/entj-savannah-struggle/">ENTJ Savannah</a><a href="/blog/enfp-best-cities-to-live/">ENFP cities</a><a href="/blog/enfp-creative-jobs-live-music-cities/">ENFP creative jobs</a><a href="/blog/esfj-warm-communities-best-cities/">ESFJ communities</a><a href="/blog/entp-startup-debate-cities/">ENTP startup cities</a></p>
-<p>Contact: hello@mbticity.com</p></footer></body></html>"""
+<p>Contact: hello@mbticity.com</p></footer>{EVENTS_CLIENT}</body></html>"""
     open(os.path.join(d,"index.html"),"w").write(doc)
 
 def compat_score(a,b):
