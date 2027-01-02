@@ -151,13 +151,13 @@ best_city_links=" · ".join(f'<a href="/best-cities-for-{c.lower()}/">Best citie
 home_hero=f"""
 <section class="pagehero"><div class="inner">
 <span class="eyebrow">URBAN DNA ANALYSIS</span>
-<h1>MBTI City Match:<br><em>Which US City Fits You Best?</em></h1>
-<p class="sub">Find the best city for your MBTI type among 50 US metropolitan hubs. Our algorithm pairs your personality traits with each city&rsquo;s social energy, pace and culture.</p>
+<h1>Which US City<br><em>Fits You Best?</em></h1>
+<p class="sub">Discover the US city that perfectly aligns with your personality. Our algorithm pairs your MBTI traits with the unique energy of 50 major metropolitan hubs.</p>
 <div class="herocta">
 <a class="btn-city" href="/quiz/">TAKE THE FREE 2-MINUTE TEST \u2192</a>
 <a class="btn-ghost" href="/mbti-test/">FREE MBTI TEST \u00b7 60 QUESTIONS</a>
 </div>
-<p class="heronote">Free to take, no card needed. Your #3 city is free \u2014 unlock #1 and #2 in the $9.99 one-time report.</p>
+<p class="heronote">Free to take, no card needed. Your #3 city is free \u2014 see what the full report costs to unlock #1 and #2.</p>
 </div></section>
 """
 HOME_FAQ=[
@@ -233,8 +233,8 @@ home=f"""
 
 <h2>Learn the language</h2><p><a href="/quiz/">MBTI city match quiz</a> \u00b7 <a href="/mbti-letters-meaning/">What the 4 letters mean</a> \u00b7 <a href="/mbti-meaning/">MBTI meaning</a> \u00b7 <a href="/mbti-chart/">MBTI chart</a> \u00b7 <a href="/mbti-colors/">MBTI colors</a> \u00b7 <a href="/mbti-wheel/">MBTI wheel</a> \u00b7 <a href="/mbti-characters/">MBTI characters</a> \u00b7 <a href="/mbti-compatibility-chart/">Compatibility chart</a> \u00b7 <a href="/mbti-compatibility-test/">Compatibility test</a> \u00b7 <a href="/best-careers-for-intj/">Best careers by type</a> \u00b7 <a href="/best-cities-for-intj/">Best cities by type</a> \u00b7 <a href="/most-introverted-cities-usa/">Most introverted cities</a> \u00b7 <a href="/best-cities-for-extroverts/">Best cities for extroverts</a> \u00b7 <a href="/mbti-relocation-guide/">Relocation guide</a> \u00b7 <a href="/2027-mbti-predictions/">2027 MBTI predictions</a></p>
 """
-page("/","MBTI City Match: Find the Best City for Your MBTI",
- "Take the free MBTI city match quiz to find the best city for your MBTI type among 50 US cities. See your #3 match free; unlock #1 and #2 for $9.99 one-time.",home,extra=citypages.faq_schema(HOME_FAQ),hero=home_hero)
+page("/","MBTI Test Free — 16 Types, Compatibility & Your Soul City | MBTI City",
+ "Free 60-question MBTI-style personality test with identity card and shareable poster. Explore all 16 types, compatibility chart and your perfect US city match.",home,extra=citypages.faq_schema(HOME_FAQ),hero=home_hero)
 
 # ---------- TEST ----------
 QUESTIONS=[
