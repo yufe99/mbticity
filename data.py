@@ -167,3 +167,74 @@ GROUPS = {
  "Sentinels": ("#3a7bd5","Reliable organizers who keep communities running."),
  "Explorers": ("#e08a2e","Spontaneous doers who live fully in the moment."),
 }
+
+CHARACTER_EXTRAS = {
+'ENFP': '''<h2>Named ENFP characters: popular readings, not official labels</h2>
+<p>Every character below is a <b>popular or community interpretation</b> — fans and personality writers read them as ENFP because their behavior matches the ENFP pattern. These are <b>not official MBTI results</b>, and no author or studio has type-assessed them. Treat them as story examples, not verdicts.</p>
+<ul>
+<li><b>Leslie Knope (<i>Parks and Recreation</i>)</b> — tireless enthusiasm, project sprawl and fierce care for her town make her a common ENFP pick; a popular interpretation, not an official type assessment.</li>
+<li><b>Ted Lasso (<i>Ted Lasso</i>)</b> — warmth, improvising optimism and belief in people's potential are why fans read him as ENFP; a popular reading, not an official setting.</li>
+<li><b>Anne Shirley (<i>Anne of Green Gables</i>)</b> — imagination, emotional intensity and restless curiosity are classic ENFP signals; commonly interpreted this way, not officially typed.</li>
+<li><b>Pippi Longstocking</b> — playful rule-breaking, invention and instant friendship are widely read as ENFP energy; a community interpretation, not an official classification.</li>
+<li><b>Monkey D. Luffy (<i>One Piece</i>)</b> — freedom, loyalty and impulsive adventure make him a frequent ENFP reading; popular fan interpretation, not an official type result.</li>
+<li><b>Sora (<i>Kingdom Hearts</i>)</b> — friendship-driven optimism and emotional improvisation are often read as ENFP; a community reading, not an official assessment.</li>
+<li><b>Rapunzel (<i>Tangled</i>)</b> — curiosity, creative wonder and eager connection are commonly interpreted as ENFP; a popular reading, not an official setting.</li>
+</ul>
+<h2>How to recognize an ENFP character</h2>
+<p>Look for a character who <b>generates possibilities faster than they finish them</b>. ENFP characters usually enter a scene asking questions, pitching ideas and pulling other people into a new plan. They are warm and expressive, but their warmth is not the whole signal; the giveaway is <b>enthusiasm plus improvisation</b>. They notice people's potential, improvise under pressure and treat rules as starting points. When the story needs a spark — someone to start the rebellion, befriend the outsider or turn a boring town into a festival — writers often reach for this pattern. The shadow side is equally recognizable: scattered follow-through, avoidance of routine and a fear of being trapped by a single choice.</p>
+<h2>Classic ENFP scenes and story roles</h2>
+<p>Writers use ENFP characters to <b>open the story's world</b>. They are the ones who talk to the stranger, volunteer for the risky adventure, or turn a group of misfits into a found family. In ensemble stories they often function as the <b>social engine</b>: they connect plot threads by connecting people. In romance they are the pursuer of possibility — the character who believes a relationship can be more than it currently is. In coming-of-age stories they carry the <b>freedom-versus-commitment</b> theme. Recognizing the role helps separate ENFP from ENFJ: the ENFJ character usually builds the institution; the ENFP character usually starts the movement that makes the institution necessary.</p>
+<h2>ENFP characters vs ENFJ characters</h2>
+<p>Both are warm, expressive and people-focused, so they are easy to confuse. ENFP characters tend to be <b>explorers of possibility</b>: they chase novelty, change plans mid-scene and resist being pinned to one role. ENFJ characters are more <b>directed mentors</b>: they organize people around a shared goal, take responsibility for the group's morale and push others toward growth. If the character starts five projects and lights up the room, that is the ENFP pattern. If the character gathers everyone, sets the mission and remembers what each person needs to become better, that is the ENFJ pattern.</p>
+<h2>ENFP characters vs INFP characters</h2>
+<p>ENFP and INFP share idealism, creativity and emotional depth, which is why they overlap in fan typing. The difference is <b>energy direction</b>. ENFP characters externalize their excitement: they talk it out, recruit people, perform, campaign and turn inner values into visible adventures. INFP characters keep the storm inside: they daydream, write, withdraw and act only when a value is violated. An ENFP character is the one who turns the feeling into a plan for everyone; an INFP character is the one who turns the feeling into a poem, a private vow or a quiet refusal.</p>
+<h2>Common ENFP growth arcs</h2>
+<p>Stories love to put ENFP characters through a <b>focus arc</b>: the free spirit learns that one chosen commitment can be more alive than ten open options. A second common arc is <b>disillusionment to mature hope</b> — the character's optimism is tested by loss and returns as something sturdier than naivety. A third is <b>boundaries with warmth</b>: learning that caring for people does not mean saying yes to every request. The best ENFP arcs do not turn the character into a planner; they keep the spark and add follow-through.</p>
+<h2>ENFP characters FAQ</h2>
+<h3>Are these ENFP character types official?</h3>
+<p>No. They are popular and community interpretations based on behavior and story roles. No official MBTI assessment has typed these fictional characters.</p>
+<h3>Who is the most commonly cited ENFP character?</h3>
+<p>Leslie Knope, Ted Lasso and Anne Shirley are among the most frequently named. Fans still disagree, which is part of the fun.</p>
+<h3>What is the difference between an ENFP character and an ENFJ character?</h3>
+<p>ENFP characters improvise and chase possibilities; ENFJ characters organize, mentor and direct a group toward a shared goal.</p>
+<h3>How do I know if I am an ENFP?</h3>
+<p>Take the free <a href='/mbti-test/'>MBTI test</a>, then read the <a href='/mbti/enfp/'>ENFP guide</a>. For the full cast of archetypes, browse <a href='/mbti-characters/'>all MBTI characters</a>.</p>
+<h3>Are ENFP characters always extroverts?</h3>
+<p>In fiction, ENFP characters are usually socially fluent, but their extroversion shows up as <b>idea energy</b> rather than constant crowds. Quiet, bookish ENFP characters exist; they still initiate, improvise and pull people toward possibilities.</p>
+<h3>Why do fans disagree about character types?</h3>
+<p>Because fictional people are written by many hands and change across seasons. Typing is a reading, not a measurement, which is why every example here is labeled a popular interpretation rather than an official result.</p>''',
+'ENFJ': '''<h2>Named ENFJ characters: popular readings, not official labels</h2>
+<p>Every character below is a <b>popular or community interpretation</b> — fans and personality writers read them as ENFJ because their behavior matches the ENFJ pattern. These are <b>not official MBTI results</b>, and no author or studio has type-assessed them. Treat them as story examples, not verdicts.</p>
+<ul>
+<li><b>Atticus Finch (<i>To Kill a Mockingbird</i>)</b> — moral courage, patient mentoring and community conscience are why he is commonly read as ENFJ; a popular interpretation, not an official type assessment.</li>
+<li><b>Albus Dumbledore (<i>Harry Potter</i>)</b> — strategic warmth and guidance of a whole school's growth are often read as ENFJ; a community reading, not an official setting.</li>
+<li><b>Mufasa (<i>The Lion King</i>)</b> — protective leadership, teaching and responsibility for the pride are commonly interpreted as ENFJ; a popular reading, not an official assessment.</li>
+<li><b>Professor Charles Xavier (<i>X-Men</i>)</b> — visionary mentoring and organizing a team around a better future are widely read as ENFJ; a fan interpretation, not an official result.</li>
+<li><b>All Might (<i>My Hero Academia</i>)</b> — inspirational leadership and developing a successor are common ENFJ signals; a popular reading, not an official classification.</li>
+<li><b>Judy Hopps (<i>Zootopia</i>)</b> — energetic idealism plus community organizing are often read as ENFJ; a community interpretation, not an official type assessment.</li>
+<li><b>Aslan (<i>The Chronicles of Narnia</i>)</b> — sacrificial leadership and moral guidance make him a frequent ENFJ reading; a popular interpretation, not an official setting.</li>
+</ul>
+<h2>How to recognize an ENFJ character</h2>
+<p>Look for a character who <b>takes responsibility for the group's emotional weather</b>. ENFJ characters notice who is left out, name the shared goal and make other people believe they can reach it. They are persuasive because they lead with warmth and values rather than force. In a scene, the ENFJ character is often the one who <b>asks the question that changes the group</b>, then organizes everyone around the answer. Their confidence is relational: they feel successful when other people grow. The shadow side appears when they over-function — rescuing people who did not ask, controlling the plan for everyone's own good, or burning out because they cannot rest while anyone is struggling.</p>
+<h2>Classic ENFJ scenes and story roles</h2>
+<p>Writers use ENFJ characters to <b>hold a story's community together</b>. They are the teacher, the captain, the diplomat or the leader who makes a divided group believe it can be one thing. In ensemble stories they often function as the <b>moral center</b>: they remind everyone what the fight is for. In romance they are the character who shows up with a plan and a listening ear. In coming-of-age stories they carry the <b>calling-versus-cost</b> theme: the leader who must learn what their mission is costing them and the people they love. Recognizing the role helps separate ENFJ from ENFP: the ENFJ character builds the team; the ENFP character sparks the idea that makes the team possible.</p>
+<h2>ENFJ characters vs ENFP characters</h2>
+<p>Both are warm, expressive and people-focused, so they are easy to confuse. ENFJ characters tend to be <b>directed mentors</b>: they organize people around a shared goal, take responsibility for the group's morale and push others toward growth. ENFP characters are more <b>explorers of possibility</b>: they chase novelty, change plans mid-scene and resist being pinned to one role. If the character gathers everyone, sets the mission and remembers what each person needs to become better, that is the ENFJ pattern. If the character starts five projects and lights up the room, that is the ENFP pattern.</p>
+<h2>ENFJ characters vs INFJ characters</h2>
+<p>ENFJ and INFJ share intuition, feeling and a strong inner vision, which is why they overlap in fan typing. The difference is <b>how the vision is delivered</b>. ENFJ characters externalize it: they speak, rally, mentor, host and build visible community around their values. INFJ characters keep it inward: they observe, withdraw, write and act in quiet, symbolic ways. An ENFJ character is the one who stands up and invites everyone to become better together; an INFJ character is the one who sees the truth early and waits for the right, private moment to act.</p>
+<h2>Common ENFJ growth arcs</h2>
+<p>Stories love to put ENFJ characters through a <b>boundaries arc</b>: the generous leader learns that caring for people does not mean carrying them. A second common arc is <b>humility to shared leadership</b> — the character discovers that empowering others matters more than being the one who saves them. A third is <b>idealism to grounded hope</b>: the character's vision survives contact with messy reality and becomes more patient, not smaller. The best ENFJ arcs do not cool the character down; they teach the character to rest, delegate and let others lead sometimes.</p>
+<h2>ENFJ characters FAQ</h2>
+<h3>Are these ENFJ character types official?</h3>
+<p>No. They are popular and community interpretations based on behavior and story roles. No official MBTI assessment has typed these fictional characters.</p>
+<h3>Who is the most commonly cited ENFJ character?</h3>
+<p>Atticus Finch, Dumbledore and Mufasa are among the most frequently named. Fans still disagree, which is part of the fun.</p>
+<h3>What is the difference between an ENFJ character and an ENFP character?</h3>
+<p>ENFJ characters organize, mentor and direct a group toward a shared goal; ENFP characters improvise and chase possibilities.</p>
+<h3>How do I know if I am an ENFJ?</h3>
+<p>Take the free <a href='/mbti-test/'>MBTI test</a>, then read the <a href='/mbti/enfj/'>ENFJ guide</a>. For the full cast of archetypes, browse <a href='/mbti-characters/'>all MBTI characters</a>.</p>
+<h3>Are ENFJ characters always leaders in fiction?</h3>
+<p>Not always, but they usually end up responsible for a group. They may be the teacher, the parent figure, the team captain or the community organizer; their leadership is relational rather than formal.</p>
+<h3>Why do fans disagree about character types?</h3>
+<p>Because fictional people are written by many hands and change across seasons. Typing is a reading, not a measurement, which is why every example here is labeled a popular interpretation rather than an official result.</p>''',
+}
