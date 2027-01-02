@@ -495,7 +495,7 @@ EMAIL_FORM = """
 <p><input type="email" name="email" required placeholder="you@example.com" autocomplete="email" style="min-width:260px">
 <button class="btn" type="submit">Email me</button></p>
 <label class="small" style="display:block;max-width:640px"><input type="checkbox" name="optin" required>
- Yes, email me city-match tips. I agree to the <a href="/privacy">Privacy Policy</a>.
+ Yes, email me city-match tips. I agree to the <a href="/privacy/">Privacy Policy</a>.
  We store your email address only to send these emails, and you can unsubscribe anytime by replying to any email.</label>
 <p class="small email-msg" aria-live="polite"></p>
 </form></div>
@@ -530,12 +530,12 @@ def type_page_body(code, BY, CODES):
     top = ranked(code, 5)
     others = [c for c in CODES if c != code]
     body = f"<p class='lede'>{content['intro'][0]}</p><p>{content['intro'][1]}</p>"
-    body += (f"<p><a class='btn-city' href='/quiz'>Take the free city quiz</a> "
+    body += (f"<p><a class='btn-city' href='/quiz/'>Take the free city quiz</a> "
              f"<a class='btn2' href='/mbti/{code.lower()}/'>{code} full guide</a> "
-             f"<a class='btn2' href='/pricing'>Pricing — #3 free, unlock #1 &amp; #2</a></p>")
+             f"<a class='btn2' href='/pricing/'>Pricing — #3 free, unlock #1 &amp; #2</a></p>")
     body += f"<h2>Best cities for {code}: the top 5</h2>" + city_table(top, code)
     body += ("<p class='small'>Fit scores come from our 50-city index (the same E/N/T/J city scores behind the "
-             "<a href='/quiz'>city match quiz</a>), summed in the direction of your type, out of 40. "
+             "<a href='/quiz/'>city match quiz</a>), summed in the direction of your type, out of 40. "
              "Budget, climate and vibe tags are the index's own. Your personal ranking weights your answers, "
              "so your #3 free city — and the #1 and #2 in the $9.99 report — may differ from this type-level list.</p>")
     for i, c in enumerate(top, 1):
@@ -557,10 +557,12 @@ def type_page_body(code, BY, CODES):
              f"two people doing your job there before you sign anything. Then run the neighborhood test: pick the two or "
              f"three neighborhoods you could actually afford, walk them at different hours, buy groceries, ride the commute, "
              f"and notice whether daily life there feels like relief or like effort. {code}s are unusually sensitive to that "
-             f"signal, and it is usually right. Finally, take the <a href='/quiz'>free quiz</a>: your answers weight pace, "
+             f"signal, and it is usually right. Finally, take the <a href='/quiz/'>free quiz</a>: your answers weight pace, "
              f"budget and lifestyle in ways a type-level list cannot, your #3 city is free to see, and the "
-             f"<a href='/pricing'>$9.99 report</a> unlocks your #1 and #2 with neighborhood picks and a relocation plan "
+             f"<a href='/pricing/'>$9.99 report</a> unlocks your #1 and #2 with neighborhood picks and a relocation plan "
              f"if you want the full picture before committing.</p>")
+    body += (f"<p>One more filter before the shortlist hardens: rent. A city can fit a {code} perfectly and still eat the salary that makes the lifestyle possible, so "
+             f"<a href='https://citycost.app/'>compare what each shortlisted city would cost you</a> — equivalent salary, median rent, the works — while you are still choosing, not after you have signed.</p>")
     body += f"<h2>Common {code} relocation mistakes</h2><ul>"
     body += "".join(f"<li>{m}</li>" for m in content["mistakes"]) + "</ul>"
     body += EMAIL_FORM.format(source=f"best-cities-{code.lower()}")
@@ -569,7 +571,7 @@ def type_page_body(code, BY, CODES):
              f"check <a href='/best-careers-for-{code.lower()}/'>best careers for {code}</a>, compare "
              f"<a href='/introvert-vs-extrovert-cities/'>introvert vs extrovert cities</a>, plan the move with our "
              f"<a href='/mbti-relocation-guide/'>MBTI relocation guide</a>, or take the "
-             f"<a href='/quiz'>free city match quiz</a> and see your #3 city free.</p>")
+             f"<a href='/quiz/'>free city match quiz</a> and see your #3 city free.</p>")
     body += ("<p class='small'>Best cities for other types: " +
              " · ".join(f"<a href='/best-cities-for-{c.lower()}/'>{c}</a>" for c in others) + "</p>")
     return body
@@ -581,10 +583,10 @@ def register(page, BY, CODES):
         top = ranked(code, 5)
         names = ", ".join(c["name"] for c in top[:3])
         page(f"/best-cities-for-{code.lower()}/",
-             f"Best Cities for {code} — Top 5 Places to Live for {t[1]}s",
+             f"Best Cities for {code} to Live — Top 5 Ranked",
              f"The best cities for {code} ({t[1]}): {names} and more, ranked from our 50-city index with fit scores, budget, climate and what to watch out for.",
              type_page_body(code, BY, CODES),
-             extra=faq_schema(TYPE_CONTENT[code]["faq"]),
+             extra=faq_schema(TYPE_CONTENT[code]["faq"]) + '<script type="application/ld+json">' + json.dumps({"@context":"https://schema.org","@type":"ItemList","name":f"Best cities for {code} to live","itemListOrder":"https://schema.org/ItemListOrderDescending","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":i+1,"name":f"{x['name']}, {x['state']}"} for i,x in enumerate(top)]}) + '</script>',
              hero=(t[2] + " · City Guide", f"Best Cities for <em>{code}</em>",
                    f"Where {t[1]}s actually thrive — top 5 from our 50-city index, with fit scores. "
                    f"Your #3 personal match is free in the quiz."))
@@ -604,8 +606,8 @@ def register(page, BY, CODES):
        "Take the free city quiz: it weights how introverted you are alongside intuition, thinking, judging, budget and climate. Your #3 matched city is free; the $9.99 report unlocks #1 and #2 with neighborhood picks.")]
     body = f"""
 <p class="lede">Some cities ask you to perform. Others let you think. The most introverted cities in the USA are the second kind: places where a quiet life is not a problem to fix, where bookstores outnumber bottle-service clubs, and where nobody treats a cancelled plan as a character flaw. If you recharge alone and spend energy socially — the actual definition of introversion — the city you live in either protects your battery or bills it daily.</p>
-<p>Our ranking uses the same 50-city index behind the <a href="/quiz">MBTI City quiz</a>: every city carries an E score from 0 to 10 for how extroverted its daily culture is. The cities below score lowest — the most introverted — and we have added budget, climate and vibe so you can see what kind of quiet each one offers. Quiet comes in flavors: Portland's bookish rain, Santa Fe's desert contemplation, Burlington's lake-town calm and Anchorage's rugged self-reliance are four different lives that happen to share a low social tax.</p>
-<p><a class="btn-city" href="/quiz">Find my city — #3 free</a> <a class="btn2" href="/best-cities-for-extroverts/">Best cities for extroverts</a> <a class="btn2" href="/pricing">Pricing</a></p>
+<p>Our ranking uses the same 50-city index behind the <a href="/quiz/">MBTI City quiz</a>: every city carries an E score from 0 to 10 for how extroverted its daily culture is. The cities below score lowest — the most introverted — and we have added budget, climate and vibe so you can see what kind of quiet each one offers. Quiet comes in flavors: Portland's bookish rain, Santa Fe's desert contemplation, Burlington's lake-town calm and Anchorage's rugged self-reliance are four different lives that happen to share a low social tax.</p>
+<p><a class="btn-city" href="/quiz/">Find my city — #3 free</a> <a class="btn2" href="/best-cities-for-extroverts/">Best cities for extroverts</a> <a class="btn2" href="/pricing/">Pricing</a></p>
 <h2>The 10 most introverted cities in our index</h2>
 {city_table(introverts)}
 <p class="small">E score = how extroverted the city's daily culture is in our index (lower = more introverted). Budget, climate and vibe are the index's own tags.</p>
@@ -626,7 +628,7 @@ def register(page, BY, CODES):
 <li><b>Ignoring the job market.</b> Remote income makes half this list sing. Without it, check employer depth in your field before romanticizing the calm.</li>
 <li><b>Skipping the winter visit.</b> Portland, Burlington, Seattle and Anchorage are different cities in February. Visit in the hard season; introverts, of all people, should choose with full information.</li></ul>
 <h2>Find your introvert city by type</h2>
-<p>Introversion is only one letter. INTJs need competence density, INFPs need creative oxygen, ISTJs need order, ISFJs need rooted community. Start with your type guide — <a href="/best-cities-for-intj/">INTJ</a>, <a href="/best-cities-for-intp/">INTP</a>, <a href="/best-cities-for-infj/">INFJ</a>, <a href="/best-cities-for-infp/">INFP</a>, <a href="/best-cities-for-istj/">ISTJ</a>, <a href="/best-cities-for-isfj/">ISFJ</a>, <a href="/best-cities-for-istp/">ISTP</a>, <a href="/best-cities-for-isfp/">ISFP</a> — then take the <a href="/quiz">free quiz</a> to weight your actual answers. Your #3 city is free; <a href="/pricing">the report</a> unlocks #1 and #2. Not sure of your type? The <a href="/mbti-test/">free 60-question test</a> takes five minutes. Comparing with an extroverted partner or friend? Read <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> and plan the move with our <a href="/mbti-relocation-guide/">relocation guide</a>.</p>
+<p>Introversion is only one letter. INTJs need competence density, INFPs need creative oxygen, ISTJs need order, ISFJs need rooted community. Start with your type guide — <a href="/best-cities-for-intj/">INTJ</a>, <a href="/best-cities-for-intp/">INTP</a>, <a href="/best-cities-for-infj/">INFJ</a>, <a href="/best-cities-for-infp/">INFP</a>, <a href="/best-cities-for-istj/">ISTJ</a>, <a href="/best-cities-for-isfj/">ISFJ</a>, <a href="/best-cities-for-istp/">ISTP</a>, <a href="/best-cities-for-isfp/">ISFP</a> — then take the <a href="/quiz/">free quiz</a> to weight your actual answers. Your #3 city is free; <a href="/pricing/">the report</a> unlocks #1 and #2. Not sure of your type? The <a href="/mbti-test/">free 60-question test</a> takes five minutes. Comparing with an extroverted partner or friend? Read <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> and plan the move with our <a href="/mbti-relocation-guide/">relocation guide</a>.</p>
 {EMAIL_FORM.format(source="most-introverted-cities")}
 <h2>FAQ</h2>{faq_html(faq)}"""
     page("/most-introverted-cities-usa/",
@@ -648,8 +650,8 @@ def register(page, BY, CODES):
        "Take the free city quiz: it weights how extroverted you are alongside your other letters, budget and climate. Your #3 matched city is free; the $9.99 report unlocks #1 and #2 with neighborhood picks.")]
     body = f"""
 <p class="lede">Extroverts do not just like people; they run on them. The best cities for extroverts are places where gathering is the default setting — where strangers talk, scenes welcome newcomers, the calendar fills itself and your energy is treated as an asset instead of a volume problem. In the wrong city, an extrovert does not become calm. They become flat, then restless, then convinced something is wrong with them. Usually nothing is wrong with them. The city is just undersupplying the resource they metabolize.</p>
-<p>Our ranking uses the same 50-city index behind the <a href="/quiz">MBTI City quiz</a>: each city carries an E score from 0 to 10 for how extroverted its daily culture is. The ten cities below score highest. Notice they are not all the same kind of loud — New York's density, Miami's expressiveness, Las Vegas's action economy, Austin's festival circuit and Nashville's warm gathering culture are five different fuels. Picking the right flavor matters as much as picking a high score.</p>
-<p><a class="btn-city" href="/quiz">Find my city — #3 free</a> <a class="btn2" href="/most-introverted-cities-usa/">Most introverted cities</a> <a class="btn2" href="/pricing">Pricing</a></p>
+<p>Our ranking uses the same 50-city index behind the <a href="/quiz/">MBTI City quiz</a>: each city carries an E score from 0 to 10 for how extroverted its daily culture is. The ten cities below score highest. Notice they are not all the same kind of loud — New York's density, Miami's expressiveness, Las Vegas's action economy, Austin's festival circuit and Nashville's warm gathering culture are five different fuels. Picking the right flavor matters as much as picking a high score.</p>
+<p><a class="btn-city" href="/quiz/">Find my city — #3 free</a> <a class="btn2" href="/most-introverted-cities-usa/">Most introverted cities</a> <a class="btn2" href="/pricing/">Pricing</a></p>
 <h2>The 10 best cities for extroverts in our index</h2>
 {city_table(extroverts)}
 <p class="small">E score = how extroverted the city's daily culture is in our index (higher = more extroverted). Budget, climate and vibe are the index's own tags.</p>
@@ -670,7 +672,7 @@ def register(page, BY, CODES):
 <li><b>Confusing crowds with community.</b> Extroverts need recurring people who know and appreciate them, not just anonymous density. Check for scenes, not just venues.</li>
 <li><b>Ignoring the money system.</b> Celebration cities are expensive. Automatic savings before the fun starts is the difference between an extrovert life and an extrovert debt.</li></ul>
 <h2>Find your extrovert city by type</h2>
-<p>Extroversion is one letter of four. ENTJs need decision velocity, ENFPs need creative collisions, ESFJs need a table, ESTPs need a scoreboard. Start with your type guide — <a href="/best-cities-for-entj/">ENTJ</a>, <a href="/best-cities-for-entp/">ENTP</a>, <a href="/best-cities-for-enfj/">ENFJ</a>, <a href="/best-cities-for-enfp/">ENFP</a>, <a href="/best-cities-for-estj/">ESTJ</a>, <a href="/best-cities-for-esfj/">ESFJ</a>, <a href="/best-cities-for-estp/">ESTP</a>, <a href="/best-cities-for-esfp/">ESFP</a> — then take the <a href="/quiz">free quiz</a> to weight your actual answers. Your #3 city is free; <a href="/pricing">the report</a> unlocks #1 and #2. Moving with an introvert? Read <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> before you pick, and plan with our <a href="/mbti-relocation-guide/">relocation guide</a>.</p>
+<p>Extroversion is one letter of four. ENTJs need decision velocity, ENFPs need creative collisions, ESFJs need a table, ESTPs need a scoreboard. Start with your type guide — <a href="/best-cities-for-entj/">ENTJ</a>, <a href="/best-cities-for-entp/">ENTP</a>, <a href="/best-cities-for-enfj/">ENFJ</a>, <a href="/best-cities-for-enfp/">ENFP</a>, <a href="/best-cities-for-estj/">ESTJ</a>, <a href="/best-cities-for-esfj/">ESFJ</a>, <a href="/best-cities-for-estp/">ESTP</a>, <a href="/best-cities-for-esfp/">ESFP</a> — then take the <a href="/quiz/">free quiz</a> to weight your actual answers. Your #3 city is free; <a href="/pricing/">the report</a> unlocks #1 and #2. Moving with an introvert? Read <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> before you pick, and plan with our <a href="/mbti-relocation-guide/">relocation guide</a>.</p>
 {EMAIL_FORM.format(source="best-cities-extroverts")}
 <h2>FAQ</h2>{faq_html(faq)}"""
     page("/best-cities-for-extroverts/",
@@ -693,7 +695,7 @@ def register(page, BY, CODES):
     mid = sorted(CITIES, key=lambda c: (abs(c["E"] - 6), c["name"]))[:8]
     body = f"""
 <p class="lede">Introvert cities and extrovert cities are not good and bad versions of the same place. They are different energy economies. One protects the battery; the other charges it in public. Choosing between them is not about which is more fun — it is about which one your nervous system can afford, every ordinary Tuesday, for years. This guide explains the difference, shows where our 50-city index draws the line, and helps mixed couples, ambiverts and the genuinely unsure pick a city that does not require a personality transplant.</p>
-<p><a class="btn-city" href="/quiz">Take the free city quiz</a> <a class="btn2" href="/most-introverted-cities-usa/">Most introverted cities</a> <a class="btn2" href="/best-cities-for-extroverts/">Best cities for extroverts</a></p>
+<p><a class="btn-city" href="/quiz/">Take the free city quiz</a> <a class="btn2" href="/most-introverted-cities-usa/">Most introverted cities</a> <a class="btn2" href="/best-cities-for-extroverts/">Best cities for extroverts</a></p>
 <h2>The core difference: social tax vs gathering density</h2>
 <p>Every city in our index carries an E score from 0 to 10 for how extroverted its daily culture is. At the low end — Portland, Santa Fe, Burlington and Anchorage at 3/10 — the defining trait is a <b>low social tax</b>: declining invitations, leaving early and vanishing into a project carry no penalty, and third places like libraries, trails and quiet cafés protect focus. At the high end — New York, Miami and Las Vegas at 10/10 — the defining trait is <b>gathering density</b>: scenes, festivals, nightlife and open social doors mean people are out together constantly, and showing up twice makes you a regular.</p>
 <p>Neither is a compliment or an insult. An introvert in a 10/10 city spends the week recovering from the weekend. An extrovert in a 3/10 city spends the week manufacturing stimulation and being told, gently, to calm down. Both end up blaming themselves for what is actually an energy-economy mismatch. The fix is rarely willpower. It is geography.</p>
@@ -713,7 +715,7 @@ def register(page, BY, CODES):
 {city_table(mid)}
 <p>Denver pairs an outdoorsy social scene with neighborhood quiet. San Diego lets the extrovert live outside with people while the introvert recharges by the same ocean, alone. Nashville gathers warmly without big-city harshness. Charlotte and Richmond offer community and calm in one package. The neighborhood choice then does the fine-tuning: live near the scene for the extrovert's weeknights, or one neighborhood removed for the introvert's sleep — a fifteen-minute difference that decides whether the compromise actually works.</p>
 <h2>Ambiverts and the strength question</h2>
-<p>Introversion and extroversion are sliders, not switches. A mild introvert (E 45%) in a 7/10 city with a quiet home may be perfectly fueled, while a strong extrovert in the same city feels understimulated. This is exactly why our <a href="/quiz">quiz</a> weights how strongly you answer, not just which letter you claim — and why your #3 free city can surprise you. If you do not know your type or your strength, the free <a href="/mbti-test/">60-question test</a> reports dimension percentages, which are more useful for city choice than the four letters alone.</p>
+<p>Introversion and extroversion are sliders, not switches. A mild introvert (E 45%) in a 7/10 city with a quiet home may be perfectly fueled, while a strong extrovert in the same city feels understimulated. This is exactly why our <a href="/quiz/">quiz</a> weights how strongly you answer, not just which letter you claim — and why your #3 free city can surprise you. If you do not know your type or your strength, the free <a href="/mbti-test/">60-question test</a> reports dimension percentages, which are more useful for city choice than the four letters alone.</p>
 <h2>How to test a city before you move</h2>
 <ul>
 <li><b>Visit on ordinary days.</b> A festival weekend lies to both types. Spend a Tuesday and a Wednesday living the actual routine: commute, groceries, work hours, evening.</li>
@@ -724,7 +726,7 @@ def register(page, BY, CODES):
 <h2>A note on seasons and life stages</h2>
 <p>The right answer can change with life stage, and that is not inconsistency — it is the same wiring in a different season. A strong extrovert may love a 10/10 city at twenty-five and choose a 7/10 city with a garden and a table of old friends at forty, without becoming an introvert. A strong introvert may spend a decade in a big anonymous city building a career, then cash that anonymity in for a quiet town where the few people know them well. When you run the quiz, answer for the life you are actually entering — the next three to five years, with its work, family and energy reality — not the life you had at your most social or most solitary. Cities are long commitments with expensive exits; matching the season you are in beats matching an idealized version of your type.</p>
 <h2>Choose by type, then by answers</h2>
-<p>Your other three letters refine everything: an INTJ and an ISFJ are both introverts who need almost opposite cities, and an ENFP and an ESTJ are both extroverts who would bore each other in the wrong place. Start with your <a href="/mbti-types/">type guide</a> and its city list — for example <a href="/best-cities-for-intj/">INTJ</a>, <a href="/best-cities-for-infp/">INFP</a>, <a href="/best-cities-for-enfp/">ENFP</a> or <a href="/best-cities-for-estp/">ESTP</a> — then take the <a href="/quiz">free quiz</a> so your budget, climate and strength of preference get their vote. Your #3 city is free; the <a href="/pricing">$9.99 report</a> unlocks #1 and #2 with neighborhood picks and a relocation plan. Planning the actual move? Our <a href="/mbti-relocation-guide/">MBTI relocation guide</a> covers the timeline.</p>
+<p>Your other three letters refine everything: an INTJ and an ISFJ are both introverts who need almost opposite cities, and an ENFP and an ESTJ are both extroverts who would bore each other in the wrong place. Start with your <a href="/mbti-types/">type guide</a> and its city list — for example <a href="/best-cities-for-intj/">INTJ</a>, <a href="/best-cities-for-infp/">INFP</a>, <a href="/best-cities-for-enfp/">ENFP</a> or <a href="/best-cities-for-estp/">ESTP</a> — then take the <a href="/quiz/">free quiz</a> so your budget, climate and strength of preference get their vote. Your #3 city is free; the <a href="/pricing/">$9.99 report</a> unlocks #1 and #2 with neighborhood picks and a relocation plan. Planning the actual move? Our <a href="/mbti-relocation-guide/">MBTI relocation guide</a> covers the timeline.</p>
 {EMAIL_FORM.format(source="introvert-vs-extrovert")}
 <h2>FAQ</h2>{faq_html(faq)}"""
     page("/introvert-vs-extrovert-cities/",
@@ -747,13 +749,13 @@ def register(page, BY, CODES):
     type_links = " · ".join(f"<a href='/best-cities-for-{c.lower()}/'>{c}</a>" for c in CODES)
     body = f"""
 <p class="lede">Moving cities is the largest lifestyle decision most people make, and most make it with the least structured thinking: a job offer, a partner, a vibe from a long weekend. An MBTI relocation guide cannot choose for you — but it can stop you from choosing a city that fights your wiring every day for years. This guide combines the personality layer (which cities fit your type) with the practical layer (budget, work, neighborhood, timing) into one sequence you can actually run.</p>
-<p><a class="btn-city" href="/quiz">Start with the free quiz — #3 city free</a> <a class="btn2" href="/pricing">See pricing</a> <a class="btn2" href="/mbti-test/">Free MBTI test</a></p>
+<p><a class="btn-city" href="/quiz/">Start with the free quiz — #3 city free</a> <a class="btn2" href="/pricing/">See pricing</a> <a class="btn2" href="/mbti-test/">Free MBTI test</a></p>
 <h2>Step 1: Know your wiring, and its strength</h2>
 <p>Four letters are a headline; the percentages are the article. A mild introvert and a strong introvert need different cities, and the same is true for intuition, thinking and judging. If you do not know your type, take the free <a href="/mbti-test/">60-question test</a> and note the dimension percentages, not just the code. Then read your type's city shortlist — {type_links} — to see where your wiring concentrates in our 50-city index, and why.</p>
 <h2>Step 2: Let the quiz weight your answers</h2>
-<p>Type lists rank for the average member of your type. You are not average: you have a budget, a climate tolerance, a pace preference and a strength of lean on every dimension. The <a href="/quiz">city match quiz</a> asks 28 questions and ranks all 50 cities against your answers. Your #3 matched city and its overview are free, no account and no card. If the result surprises you, that is information — check which answers drove it before dismissing it. The full report ($9.99 one-time, no subscription) unlocks your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan; <a href="/pricing">pricing</a> shows exactly what is free vs paid.</p>
+<p>Type lists rank for the average member of your type. You are not average: you have a budget, a climate tolerance, a pace preference and a strength of lean on every dimension. The <a href="/quiz/">city match quiz</a> asks 28 questions and ranks all 50 cities against your answers. Your #3 matched city and its overview are free, no account and no card. If the result surprises you, that is information — check which answers drove it before dismissing it. The full report ($9.99 one-time, no subscription) unlocks your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan; <a href="/pricing/">pricing</a> shows exactly what is free vs paid.</p>
 <h2>Step 3: Run the practical filters</h2>
-<p><b>Budget.</b> Price the whole life, not the rent: housing, car or transit, taxes, healthcare, flights home. A city that forces work fighting your wiring — people-heavy work for a strong introvert, solitary processing for a strong extrovert — is more expensive than its rent suggests.</p>
+<p><b>Budget.</b> Price the whole life, not the rent: housing, car or transit, taxes, healthcare, flights home. A city that forces work fighting your wiring — people-heavy work for a strong introvert, solitary processing for a strong extrovert — is more expensive than its rent suggests. For the arithmetic, <a href="https://citycost.app/">CityCost compares equivalent salary and rent city by city</a> — run your shortlist through it before the neighborhood visits, not after.</p>
 <p><b>Work depth.</b> Check employer depth in your actual field, not the city's general reputation. Talk to two people doing your job there. If you are remote, confirm the income is portable and durable before the lease, and check time-zone overlap with your team.</p>
 <p><b>Climate honesty.</b> Visit in the hardest season. Portland in February, Phoenix in August, Minneapolis in January, Miami in September — the hard month is the city you are actually buying. Introverts and extroverts both lie to themselves about climate; the visit corrects it.</p>
 <p><b>Social economy.</b> Read <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> and check the E score of your candidates. Mixed household? Aim for dose control: scenes on tap, quiet on demand, and a neighborhood choice that fine-tunes both.</p>
@@ -770,8 +772,9 @@ def register(page, BY, CODES):
 <p><b>Analysts (INTJ, INTP, ENTJ, ENTP)</b> over-optimize the spreadsheet and underweight social texture and climate, then wonder why the correct city feels wrong. <b>Diplomats (INFJ, INFP, ENFJ, ENFP)</b> move for meaning or people and under-run the budget, letting rent force misaligned work. <b>Sentinels (ISTJ, ISFJ, ESTJ, ESFJ)</b> root deeply in a place chosen for a job alone, without checking whether the community deserves the roots. <b>Explorers (ISTP, ISFP, ESTP, ESFP)</b> choose the exciting city and skip the boring systems — savings, lease math, income durability — that keep excitement sustainable. Knowing your family's failure mode is half the guide.</p>
 <h2>After you move: the first 90 days</h2>
 <p>Personality fit is a hypothesis until you have lived ordinary weeks in the place. Give the city ninety days of real routine before judging it: the commute in bad weather, the grocery run, the work rhythm, the evenings. Most relocation regret in the first month is grief for the old life wearing the new city's clothes, and it fades as anchors form — the regular café, the team, the neighbor whose name you know. Judge at day ninety by energy, not excitement: do ordinary Tuesdays leave you with more of yourself than they used to? If yes, the wiring match is real. If a specific friction persists — social tax, cost pressure, climate, work depth — name it precisely, because each has a different fix, from a neighborhood change to a job change to, occasionally, admitting the city itself was wrong and using what you learned in the next choice. Data, not shame.</p>
+<p>Want a second opinion that owes nothing to personality theory? Our sister quiz, the <a href="https://realzodiactest.com/zodiac-city-match/">Cosmic City Match</a>, ranks cities by your zodiac sign plus lifestyle answers — your #3 there is free, too. If both quizzes keep naming the same city, that is worth taking seriously.</p>
 <h2>Free vs paid: what you get</h2>
-<p>Free: the <a href="/mbti-test/">MBTI test</a>, all 16 type guides, compatibility tools, every city guide on this site, and your #3 matched city from the <a href="/quiz">quiz</a>. Paid ($9.99 one-time): your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan. No subscription, no auto-renewal. The <a href="/pricing">pricing page</a> has the full comparison table, and our <a href="/methodology">methodology</a> explains how the matching works.</p>
+<p>Free: the <a href="/mbti-test/">MBTI test</a>, all 16 type guides, compatibility tools, every city guide on this site, and your #3 matched city from the <a href="/quiz/">quiz</a>. Paid ($9.99 one-time): your #1 and #2 cities in full, neighborhood picks and the step-by-step relocation plan. No subscription, no auto-renewal. The <a href="/pricing/">pricing page</a> has the full comparison table, and our <a href="/methodology/">methodology</a> explains how the matching works.</p>
 {EMAIL_FORM.format(source="relocation-guide")}
 <h2>FAQ</h2>{faq_html(faq)}
 <p class="small">More guides: <a href="/most-introverted-cities-usa/">most introverted cities</a> · <a href="/best-cities-for-extroverts/">best cities for extroverts</a> · <a href="/introvert-vs-extrovert-cities/">introvert vs extrovert cities</a> · <a href="/mbti-types/">all 16 types</a> · <a href="/compatibility/">compatibility</a></p>"""
