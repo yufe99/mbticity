@@ -1,3 +1,4 @@
+import { handleSiteEventsRequest, recordServerEvent, sha256Base64Url, mergeCsp } from "./lib/shipsite-events.js";
 // mbticity-tools: serves new static pages; proxies old-app routes and
 // patches the paywall logic/copy (old React app has no source here).
 // Pricing logic (2026-12-25, Alexander): free = #3 matched city shown in
@@ -643,7 +644,7 @@ async function handleResult(request, url) {
   });
 }
 
-async function handleCheckout(request) {
+async function handleCheckout(request, env) {
   const json = (obj, status) => new Response(JSON.stringify(obj),
     { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (request.method !== "POST") return json({ error: { message: "method not allowed" } }, 405);
@@ -661,6 +662,22 @@ async function handleCheckout(request) {
     body: JSON.stringify({ mbti: type, cityId: top1[0], cityName: top1[1] }),
   });
   const body = await origin.text();
+  if (origin.ok) {
+    try {
+      const parsed = JSON.parse(body);
+      if (parsed && parsed.checkoutUrl) {
+        const opaque = parsed.id || parsed.checkoutId || parsed.checkout_id || parsed.checkoutUrl;
+        const orderId = await sha256Base64Url(opaque);
+        const props = {
+          plan_id: parsed.plan_id || parsed.plan || "report",
+          offer_id: parsed.offer_id || "report",
+          provider: parsed.provider || "waffo",
+          order_id: orderId,
+        };
+        await recordServerEvent(env, { name: "checkout_started", path: "/result", props, request });
+      }
+    } catch {}
+  }
   return new Response(body, { status: origin.status,
     headers: { "content-type": origin.headers.get("content-type") || "application/json",
                "cache-control": "no-store" } });
@@ -685,9 +702,18 @@ async function handleBundle(request, url) {
 }
 
 
+function applyCsp(response) {
+  const ct = response.headers.get("content-type") || "";
+  if (!ct.includes("text/html")) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Content-Security-Policy", mergeCsp(headers.get("Content-Security-Policy")));
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/_site/events") return handleSiteEventsRequest(request, env);
     if (url.pathname === "/api/email-capture") {
       const json = (obj, status) => new Response(JSON.stringify(obj),
         { status, headers: { "content-type": "application/json" } });
@@ -705,8 +731,8 @@ export default {
       }));
       return json({ ok: true }, 200);
     }
-    if (url.pathname === "/result/checkout") return handleCheckout(request);
-    if (url.pathname.startsWith("/result/") || url.pathname === "/result") return handleResult(request, url);
+    if (url.pathname === "/result/checkout") return handleCheckout(request, env);
+    if (url.pathname.startsWith("/result/") || url.pathname === "/result") return applyCsp(await handleResult(request, url));
     if (/^\/assets\/index-[^/]+\.js$/.test(url.pathname)) return handleBundle(request, url);
     if (PATCH_ROUTES.some((p) => url.pathname.startsWith(p))) {
       // Subrequest to same zone bypasses Workers and hits the old app origin.
@@ -735,7 +761,7 @@ export default {
       // self-canonicalise as duplicates (GSC redirect/duplicate noise).
       const canonPath = url.pathname.endsWith("/") ? url.pathname : url.pathname + "/";
       const selfUrl = "https://mbticity.com" + canonPath;
-      return new HTMLRewriter()
+      return applyCsp(new HTMLRewriter()
         .on('link[rel="canonical"]', {
           element(el) { el.setAttribute("href", selfUrl); },
         })
@@ -761,10 +787,10 @@ export default {
             el.append(PATCH, { html: true });
           },
         })
-        .transform(page);
+        .transform(page));
     }
     const asset = await env.ASSETS.fetch(request);
-    if (asset.status !== 404 || !url.pathname.startsWith("/assets/")) return asset;
+    if (asset.status !== 404 || !url.pathname.startsWith("/assets/")) return applyCsp(asset);
     return fetch(request); // legacy bundle/css under /assets/*
   },
 };
