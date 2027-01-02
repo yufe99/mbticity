@@ -10,3 +10,8 @@ html_handling = "auto-trailing-slash"
 [[kv_namespaces]]
 binding = "EMAILS"
 id = "3d2f80a425384d32b8eace2b67778291"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "mbticity-events"
+database_id = "00000000-0000-0000-0000-000000000000"
