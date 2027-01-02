@@ -432,12 +432,76 @@ for a,b in itertools.combinations_with_replacement(CODES,2):
          hero=("Compatibility",f"{x} + <em>{y}</em>",f"<b>{A[1]}</b> meets <b>{B[1]}</b> \u2014 a {s}% match. {verdict(s)}."))
 
 # ---------- CHARACTERS ----------
+ENTP_CHAR_BODY = """
+<p class="lede"><b>ENTP characters</b> are fiction&rsquo;s quick-witted debaters: they talk their way into trouble, invent a better exit, and make arguing look like a sport. To see whether you share that wiring, <a href="/mbti-test/"><b>take the free MBTI test and compare your own personality type</b></a> &mdash; 60 questions, an instant result and no sign-up.</p>
+<div class="card" style="border-top:6px solid #8a5cf6">
+<p class="small" style="margin-top:0">Tool &middot; Free MBTI test</p>
+<h3 style="margin-top:4px">Compare yourself with the ENTPs on this page</h3>
+<p>Answer 60 honest statements, get your four-letter type and dimension percentages, then come back and see which ENTP habits you recognize in yourself.</p>
+<p><a class="btn" href="/mbti-test/">Take the free MBTI test</a> <a class="btn2" href="/mbti/entp/">ENTP type guide</a></p>
+</div>
+
+<h2>Worked example: from answers to a checked ENTP result</h2>
+<p>Here is one realistic run through the test. The input is a set of selected options; the checked output is the type and percentages the page actually shows. You can change any option and recompute with the same rules.</p>
+<div class="chartwrap"><table>
+<tr><th>Sample statement</th><th>Selected option</th><th>Points</th></tr>
+<tr><td style="text-align:left">&ldquo;You think best while bouncing ideas off others.&rdquo; (E)</td><td>Agree</td><td>+2</td></tr>
+<tr><td style="text-align:left">&ldquo;You prefer inventing a new way over following instructions.&rdquo; (N)</td><td>Strongly agree</td><td>+3</td></tr>
+<tr><td style="text-align:left">&ldquo;You make decisions by considering how people will feel.&rdquo; (F)</td><td>Disagree</td><td>-2</td></tr>
+<tr><td style="text-align:left">&ldquo;You like having a plan and sticking to it.&rdquo; (J)</td><td>Slightly disagree</td><td>-1</td></tr>
+</table></div>
+<p>Those four answers are only a sample. Across all 60 questions, each preference pair has 15 statements scored from -3 (strongly disagree) to +3 (strongly agree). The full tallies behind this result were:</p>
+<div class="chartwrap"><table>
+<tr><th>Scale</th><th>How the 15 answers were distributed</th><th>Sum</th><th>Shown</th><th>Letter</th></tr>
+<tr><td>E / I</td><td style="text-align:left">1 strongly agree, 7 agree, 1 slightly agree, 4 neutral, 1 slightly disagree, 1 disagree</td><td>+15</td><td>Extraversion 67% / Introversion 33%</td><td>E</td></tr>
+<tr><td>N / S</td><td style="text-align:left">4 strongly agree, 5 agree, 2 slightly agree, 2 neutral, 1 slightly disagree, 1 disagree</td><td>+21</td><td>Intuition 73% / Sensing 27%</td><td>N</td></tr>
+<tr><td>F / T</td><td style="text-align:left">1 agree, 1 slightly agree, 4 neutral, 3 slightly disagree, 6 disagree</td><td>-12</td><td>Feeling 37% / Thinking 63%</td><td>T</td></tr>
+<tr><td>J / P</td><td style="text-align:left">1 agree, 1 slightly agree, 2 neutral, 3 slightly disagree, 6 disagree, 2 strongly disagree</td><td>-18</td><td>Judging 30% / Perceiving 70%</td><td>P</td></tr>
+</table></div>
+<p><b>Checked output:</b> <b>ENTP &mdash; The Sparkling Debater</b>, with Extraversion 67%, Intuition 73%, Thinking 63% and Perceiving 70%.</p>
+<h3>Why the selections produce that result</h3>
+<p>The test adds the 15 answers on each scale. A positive sum goes to E, N, F or J; a sum of zero also goes to that side because the rule is &ldquo;zero or above.&rdquo; The percentage is <b>50 + (sum / 45) &times; 50</b>, rounded: 15/45 becomes +16.7 points (67%), 21/45 becomes +23.3 (73%), -12/45 becomes -13.3 (37% Feeling, so Thinking 63%) and -18/45 becomes -20 (30% Judging, so Perceiving 70%). Those four letters make ENTP.</p>
+<h3>Likely mistakes to fix</h3>
+<ul>
+<li><b>Answering as a character instead of as yourself.</b> The statements ask about your real habits; picking what &ldquo;a clever ENTP would say&rdquo; gives you a costume, not a type.</li>
+<li><b>Treating neutral as no signal.</b> Neutral adds 0, but 15 neutral answers still produce a type: all sums at zero give <b>ENFJ at 50%</b> because the test counts zero as E, N, F and J. Read the percentages, not just the letters.</li>
+<li><b>Reading the bar backwards.</b> &ldquo;Feeling 37%&rdquo; means Thinking is 63%; it does not mean you are 37% Thinking.</li>
+<li><b>Expecting one answer to decide everything.</b> One step changes a scale sum by 1 point, about 1.1 percentage points; a maximum answer changes it by 3.3 points. Close scores mean you flex between both sides, so read both type guides.</li>
+<li><b>Forcing the label.</b> If your result is INTJ or INTP, that is still useful information: the ENTP characters below may show your growth edge rather than your default setting.</li>
+</ul>
+
+<p class="small"><b>ENTP archetypes:</b> The trickster mentor &middot; The court jester with a plan &middot; The startup founder in every movie.</p>
+
+<h2>Famous ENTP Characters: Examples from Anime and Film</h2>
+<p>The <b>entp anime characters</b> people argue about most are usually improvisers with a rule-breaking streak. Gojo Satoru (<i>Jujutsu Kaisen</i>) plays the bored strongest teacher who teases his students and treats combat like a puzzle; Karma Akabane (<i>Assassination Classroom</i>) is a gleeful strategist who tests every authority figure; Edward Elric (<i>Fullmetal Alchemist</i>) argues his way through alchemy, bureaucracy and grief; Hisoka (<i>Hunter x Hunter</i>) is a chaotic duelist who changes plans mid-fight; Kuroo Tetsurou (<i>Haikyuu!!</i>) baits opponents with talk before beating them with a clever read; Joseph Joestar (<i>JoJo&rsquo;s Bizarre Adventure</i>) wins by bluffing, tricking and announcing his next line. In live-action film and television, <b>fictional ENTP characters</b> include Tony Stark (Marvel), Loki, Deadpool, Saul Goodman (<i>Better Call Saul</i>), Rick Sanchez (<i>Rick and Morty</i>) and Sokka (<i>Avatar: The Last Airbender</i>). Whether you search for <b>fictional ENTP characters</b> or <b>ENTP fictional characters</b>, the list is the same: they treat rules as suggestions, enjoy sparring, and talk while they think. These are fan typings, not official labels &mdash; characters are written by teams, so expect debate.</p>
+
+<h2>How to Spot an ENTP Character (Beyond Being Smart)</h2>
+<p>Intelligence is not the tell. INTJs, INTPs, ISTPs and ENTJs are all written as smart, and only one of them is an ENTP. Watch for four behaviours instead. First, under pressure the ENTP <b>opens options</b>: when a plan fails, they propose three alternatives before anyone finishes panicking &mdash; think Gojo Satoru switching tactics mid-fight or Sokka turning a failed plan into a new joke-and-strategy. Second, they <b>test logic out loud</b>: they take the opposite side of an argument to see whether it holds, then drop it without embarrassment. Third, they use <b>charm and audience-reading</b>: they adjust the joke, the provocation or the story to the room, which is why they can seem warm and slippery at once. Fourth, they <b>neglect follow-through</b>: the brilliant plan is announced, half-built, and replaced by a newer idea. A quick scene test: challenge the character. An ENTJ defends a decision, an INTP retreats to think, and an ENTP changes the frame and asks &ldquo;what if we did the opposite?&rdquo;</p>
+<p>Spot an ENTP by their quote energy: <i>&ldquo;I am not arguing. I am stress-testing your opinion.&rdquo;</i></p>
+
+<h2>ENTP vs ENTJ and INTP Characters: What&rsquo;s the Difference?</h2>
+<p>All three types think in systems, but their first move differs. An <b>ENTP</b> leads with extraverted intuition (Ne): ideas are generated outward, debated, and kept open; thinking (Ti) checks them; feeling (Fe) works the room. That is why ENTPs can seem like performers who have not decided yet. An <b>ENTJ</b> leads with extraverted thinking (Te): they close options, set a direction and expect execution. Tywin Lannister (<i>Game of Thrones</i>), Miranda Priestly (<i>The Devil Wears Prada</i>), Frank Underwood (<i>House of Cards</i>) and Harvey Specter (<i>Suits</i>) are commonly typed ENTJ &mdash; they command rather than brainstorm. An <b>INTP</b> leads with introverted thinking (Ti): the analysis happens privately, with less need for an audience. L (<i>Death Note</i>), Shikamaru Nara (<i>Naruto</i>), Bruce Banner (Marvel) and Abed Nadir (<i>Community</i>) are frequent INTP examples. The shorthand: the ENTJ decides, the INTP keeps thinking, the ENTP says the idea out loud and sees who salutes.</p>
+
+<h2>Common Growth Arcs for ENTP Characters</h2>
+<p>Writers rarely let an ENTP stay a talking head for a whole story. The most common arcs are: <b>trickster to mentor</b>, where the character stops winning arguments and starts building people &mdash; Tony Stark&rsquo;s shift from showman inventor to teacher, or Gojo&rsquo;s decision to raise strong students; <b>learning to finish</b>, where the idea machine accepts boring follow-through, as Edward Elric does when he keeps paying for his mistakes; <b>charm to care</b>, where manipulation turns into genuine loyalty, a line Loki and Saul Goodman walk in very different directions; and the <b>cautionary arc</b>, where the ENTP never grows and the cleverness curdles, which is the risk in Rick Sanchez&rsquo;s story. Sokka&rsquo;s arc from comic relief to strategist is a gentler version of the same lesson. The real-life parallel is the ENTP growth edge on our <a href="/mbti/entp/">ENTP guide</a>: commitment is not a cage, and following one idea past the exciting part is the skill that turns potential into a finished result.</p>
+
+<h2>FAQ: Is This Character an ENTP?</h2>
+<p>Use three questions, not a vibe check. <b>1.</b> Does the character generate options under pressure, or defend one answer? <b>2.</b> Do they perform their thinking for an audience &mdash; joking, provoking, narrating their own cleverness? <b>3.</b> Do they forget details and follow-through until someone else catches it? Quick verdicts: <b>Loki</b> is ENTP-leaning (improviser, charmer, identity-shifter), <b>Gojo Satoru</b> is ENTP-leaning (playful, teasing, teaching), and <b>Sokka</b> is ENTP-leaning (ideas, jokes, leadership). <b>Hermione Granger</b> is not: she is prepared, rule-respecting and detail-first (ISTJ or ESTJ-leaning). <b>Batman</b> is not: the long plan and solitary control read INTJ. One scene proves nothing; look for the pattern across the story. For the full set of archetypes, see <a href="/mbti-characters/">all MBTI characters</a>.</p>
+
+<p><a class="btn" href="/mbti-test/">Which type are you?</a> <a class="btn2" href="/mbti/entp/">ENTP full guide</a> <a class="btn2" href="/mbti-characters/">All characters</a></p>
+"""
 page("/mbti-characters/","MBTI Characters — Fictional Archetypes for All 16 Types",
  "MBTI characters by type: the archetypes, anime and story roles each of the 16 personality types plays, from INTJ masterminds to ESFP stars.",
  "<p class='lede'>Every story needs all sixteen. Find the archetypes your type plays in anime, film and fiction.</p><div class='grid'>"
  + "".join(f'<div class="card"><span class="badge" style="color:{t[3]};border-color:{t[3]}">{t[2]}</span><h3><a href="/mbti-characters/{t[0].lower()}/">{t[0]} characters</a></h3><p class="small">{", ".join(t[12])}</p></div>' for t in TYPES)+"</div>",
  hero=("Characters","Every Story Needs <em>All Sixteen</em>","The archetypes each type plays in anime, film and fiction \u2014 from mastermind strategists to born show-stoppers."))
 for t in TYPES:
+    if t[0]=="ENTP":
+        page(f"/mbti-characters/{t[0].lower()}/",f"{t[0]} Characters — Anime & Fiction Archetypes",
+         f"{t[0]} characters and archetypes: {', '.join(t[12])}. Why {t[0]}s play these roles and how to spot one.",
+         ENTP_CHAR_BODY,
+         hero=(t[2]+" · Characters",f"{t[0]} <em>Characters</em>",", ".join(t[12])+" — the roles storytellers hand to "+t[0]+"s."))
+        continue
     page(f"/mbti-characters/{t[0].lower()}/",f"{t[0]} Characters — Anime & Fiction Archetypes",
      f"{t[0]} characters and archetypes: {', '.join(t[12])}. Why {t[0]}s play these roles and how to spot one.",
      f"""<p class="lede"><b>{t[1]}</b> \u2014 {t[4]}</p>
